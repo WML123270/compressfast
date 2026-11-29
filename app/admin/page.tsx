@@ -307,6 +307,36 @@ function renderStats(data: any, ov: any, cn: any): string {
     </tr>`
   }
 
+  // ---- 流量结构（path / referrer / country / bot）----
+  // 值来自前端上报，渲染进 innerHTML 前必须转义，避免 XSS
+  const escapeHtml = (s: string) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  const traffic = data.traffic || {}
+  function dimTable(title: string, obj: any, empty = '暂无数据（新版埋点部署后开始累计）'): string {
+    const rows = Object.entries(obj || {})
+      .map(([k, v]) => [k, Number(v) || 0] as [string, number])
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
+    if (!rows.length) return `<div class="box"><h3>${title}</h3><div class="s">${empty}</div></div>`
+    const trs = rows
+      .map(([k, v]) => `<tr><td>${escapeHtml(String(k))}</td><td class="num">${v}</td></tr>`)
+      .join('')
+    return `<div class="box"><h3>${title}</h3><table>${trs}</table></div>`
+  }
+  const siteLabel: Record<string, string> = { os: '🌍 海外版', cn: '🇨🇳 国内版' }
+  let trafficHtml = ''
+  for (const site of ['os', 'cn']) {
+    const t = traffic[site] || {}
+    const total = Object.values(t.path || {}).reduce((a: number, b: any) => a + (Number(b) || 0), 0)
+    trafficHtml += `<h2>${siteLabel[site]} · 流量结构 <span class="date">（样本 ${total} 次页面访问）</span></h2>
+      <div class="split">
+        ${dimTable('热门页面', t.path)}
+        ${dimTable('来源域名', t.referrer)}
+        ${dimTable('国家 / 地区', t.country)}
+        ${dimTable('爬虫来访', t.bot, '暂无爬虫记录')}
+      </div>`
+  }
+
   return `<style>
     .db { font-family: -apple-system, sans-serif; }
     .db h1 { font-size: 20px; font-weight: 700; color: #1e293b; margin-bottom: 16px; }
@@ -355,6 +385,7 @@ function renderStats(data: any, ov: any, cn: any): string {
         <div class="s">PV ${(cn.totalPV || 0).toLocaleString()} · UV ${(cn.totalUV || 0).toLocaleString()} · 压缩 ${(cn.totalCompressions || 0).toLocaleString()}</div>
       </div>
     </div>
+    ${trafficHtml}
     <h2>💳 Pro 转化漏斗（累计）</h2>
     <p class="note">view=Pro 页曝光 · intent=Pro 页内点「立即升级」 · buy=点支付按钮 · checkout=支付订单创建成功 · pay=已展示支付方式（国内二维码/手机跳转/Creem） · purchase=支付成功（含联调测试单） · activated=激活码在本机激活成功 · fail=创建失败 · click=其他页面升级入口点击（不参与漏斗，单独看来源）。2026-11-23 起拆分 intent/buy，之前的数据归在 click 里；2026-11-27 新增 pay/activated。</p>
     <div class="split">

@@ -5,9 +5,9 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
-import { incrementPageView, incrementCompression, trackUniqueVisitor, recordFileSizes, checkCompressionRateLimit, markVisitorActive, isVisitorActive, incrementAiEvent, recordAiDuration, recordAiError, AI_TOOLS, AI_EVENTS, type AiTool, type AiEventName, incrementPdfEvent, recordPdfOutput, PDF_EVENTS, type PdfEventName, incrementProEvent, PRO_STAGES, type ProStage, incrementToolEvent, TOOL_EVENTS, TRACKED_TOOLS, type ToolEventName } from '@/lib/stats'
+import { incrementPageView, incrementCompression, trackUniqueVisitor, recordFileSizes, checkCompressionRateLimit, markVisitorActive, isVisitorActive, incrementAiEvent, recordAiDuration, recordAiError, incrementPageContext, incrementBotVisit, AI_TOOLS, AI_EVENTS, type AiTool, type AiEventName, incrementPdfEvent, recordPdfOutput, PDF_EVENTS, type PdfEventName, incrementProEvent, PRO_STAGES, type ProStage, incrementToolEvent, TOOL_EVENTS, TRACKED_TOOLS, type ToolEventName } from '@/lib/stats'
 import { AI_ERROR_CODES, type AiErrorCode } from '@/lib/ai/ai-error'
-import { isLikelyBot } from '@/lib/bot-detection'
+import { isLikelyBot, classifyBot } from '@/lib/bot-detection'
 import {
   PDF_TOOL_SLUGS,
   PDF_COMPRESS_MODES,
@@ -24,6 +24,20 @@ function getIP(request: NextRequest): string {
   const xff = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
   if (xff) return xff
   return '0.0.0.0'
+}
+
+/**
+ * 访客国家（ISO 3166-1 alpha-2）。
+ * Vercel 原生提供 x-vercel-ip-country；走 Cloudflare 时用 cf-ipcountry。
+ * 两者都没有（本地/自建）时返回空，统计里不记这一维。
+ */
+function getCountry(request: NextRequest): string {
+  const v = request.headers.get('x-vercel-ip-country') || request.headers.get('cf-ipcountry')
+  if (!v) return ''
+  const cc = v.trim().toUpperCase()
+  if (!/^[A-Z]{2}$/.test(cc)) return ''
+  if (cc === 'XX' || cc === 'T1') return '' // Cloudflare 的未知/Tor 标记
+  return cc
 }
 
 /**
@@ -52,12 +66,14 @@ function isDevHost(raw: unknown): boolean {
 
 export async function POST(request: NextRequest) {
   try {
-    // 过滤爬虫/自动化流量，避免污染统计
-    if (isLikelyBot(request.headers.get('user-agent'))) {
-      return NextResponse.json({ success: true, skipped: 'bot' })
+    // 爬虫/探测请求常带空 body：解析失败直接放行，不返回 500
+    let body: Record<string, any>
+    try {
+      body = await request.json()
+    } catch {
+      return NextResponse.json({ success: true, skipped: 'empty_body' })
     }
-
-    const { event, count, visitorId, host, sizes, aiEvent, tool, durationMs, errorCode, pdfEvent, mode, pages, bytes, proStage, source, toolEvent } = await request.json()
+    const { event, count, visitorId, host, path, referrer, sizes, aiEvent, tool, durationMs, errorCode, pdfEvent, mode, pages, bytes, proStage, source, toolEvent } = body
 
     // 过滤本地开发 / E2E / 预览部署：它们与生产共用 Redis，会污染后台统计
     if (isDevHost(host) || isDevHost(request.headers.get('host'))) {
@@ -67,12 +83,26 @@ export async function POST(request: NextRequest) {
     // 按域名区分：jisuyatu.com=国内 / 其他=海外
     const site = (host === 'jisuyatu.com' || host === 'www.jisuyatu.com') ? 'cn' : 'os'
 
+    // 爬虫：不计入 PV/UV，但单独记一笔「谁在爬」，用于观察 AI 检索抓取情况
+    const ua = request.headers.get('user-agent')
+    if (isLikelyBot(ua)) {
+      if (event === 'pageview') {
+        await incrementBotVisit(site, classifyBot(ua))
+      }
+      return NextResponse.json({ success: true, skipped: 'bot' })
+    }
+
     switch (event) {
       case 'pageview':
         await Promise.all([
           incrementPageView(site),
           trackUniqueVisitor(visitorId || '', site),
           markVisitorActive(visitorId || ''),
+          incrementPageContext(site, {
+            path: typeof path === 'string' ? path : undefined,
+            referrer: typeof referrer === 'string' ? referrer : undefined,
+            country: getCountry(request),
+          }),
         ])
         break
       case 'compression': {

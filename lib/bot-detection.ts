@@ -13,6 +13,10 @@ const BOT_TOKENS = [
   'gptbot', 'chatgpt', 'googlebot', 'bingbot', 'baiduspider', 'yandex',
   'bytespider', 'petalbot', 'facebookexternalhit', 'twitterbot', 'linkedinbot',
   'duckduckbot', 'slurp', 'mj12bot', 'semrush', 'ahrefs', 'dotbot',
+  // AI 检索 / 训练爬虫（2026 新增，AEO 观察用）
+  'oai-searchbot', 'chatgpt-user', 'perplexity', 'claude-web', 'claude-user',
+  'anthropic-ai', 'applebot', 'amazonbot', 'ccbot', 'meta-externalagent',
+  'googleother', 'cohere-ai', 'youbot', 'diffbot',
   // 自动化 / 无头浏览器
   'headlesschrome', 'phantomjs', 'puppeteer', 'playwright', 'selenium',
   // 命令行 / 脚本 HTTP 客户端
@@ -20,6 +24,43 @@ const BOT_TOKENS = [
   // 监控 / 可用性探测
   'pingdom', 'uptimerobot',
 ]
+
+/**
+ * 爬虫归类：把 UA 映射成一个可读名字，用于后台「谁在爬我」统计。
+ * 没命中任何规则但被判定为机器人的，统一记为 other。
+ */
+const BOT_LABELS: [RegExp, string][] = [
+  [/gptbot/i, 'OpenAI GPTBot'],
+  [/oai-searchbot/i, 'OpenAI SearchBot'],
+  [/chatgpt-user/i, 'ChatGPT-User'],
+  [/perplexity/i, 'PerplexityBot'],
+  [/claude-web|claude-user|anthropic-ai/i, 'Claude'],
+  [/googlebot/i, 'Googlebot'],
+  [/googleother/i, 'GoogleOther'],
+  [/bingbot/i, 'Bingbot'],
+  [/baiduspider/i, 'Baiduspider'],
+  [/applebot/i, 'Applebot'],
+  [/amazonbot/i, 'Amazonbot'],
+  [/ccbot/i, 'CCBot'],
+  [/meta-externalagent/i, 'Meta'],
+  [/bytespider/i, 'Bytespider'],
+  [/petalbot/i, 'PetalBot'],
+  [/yandex/i, 'Yandex'],
+  [/headlesschrome|puppeteer|playwright|selenium/i, 'Headless 浏览器'],
+  [/curl\//i, 'curl'],
+  [/wget/i, 'wget'],
+  [/python-requests/i, 'python-requests'],
+  [/scrapy/i, 'Scrapy'],
+  [/uptimerobot|pingdom/i, '监控探针'],
+]
+
+export function classifyBot(userAgent: string | null | undefined): string {
+  if (!userAgent) return '无 UA'
+  for (const [re, name] of BOT_LABELS) {
+    if (re.test(userAgent)) return name
+  }
+  return '其他爬虫'
+}
 
 /** 无头 Chrome 跑在 ARM 云服务器上的典型签名 */
 const HEADLESS_ARM = /x11; linux aarch64/i

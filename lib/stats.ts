@@ -105,6 +105,105 @@ export async function trackUniqueVisitor(visitorId: string, site: string = 'os')
   ])
 }
 
+// ---- 流量结构：页面 / 来源 / 国家 / 爬虫 ----
+// 全部用 Redis Hash 存，字段即维度值，避免按维度拆 key 导致 key 数量爆炸。
+
+export interface TrafficBreakdown {
+  path: Record<string, number>
+  referrer: Record<string, number>
+  country: Record<string, number>
+  bot: Record<string, number>
+}
+
+/** 去掉语言前缀和 query，把同一页面的不同语言版本合并统计 */
+export function normalizePath(raw?: string): string {
+  if (!raw) return '/'
+  let p = raw.split('?')[0].split('#')[0].trim().toLowerCase()
+  if (!p.startsWith('/')) p = `/${p}`
+  p = p.replace(/^\/(zh|en|zh-cn|zh-tw|ja|de|fr|es|ko|pt|ru)(?=\/|$)/, '')
+  if (p.length > 120) p = p.slice(0, 120)
+  return p || '/'
+}
+
+/** 把 referrer 收敛成域名；同域跳转和空 referrer 都算 direct */
+export function normalizeReferrer(raw?: string): string {
+  if (!raw) return '直接访问'
+  try {
+    const u = new URL(raw)
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return '直接访问'
+    const host = u.hostname.replace(/^www\./, '').toLowerCase()
+    if (!host) return '直接访问'
+    if (/(^|\.)(compressfast\.site|jisuyatu\.com)$/.test(host) || host === 'localhost') return '站内跳转'
+    return host.slice(0, 60)
+  } catch {
+    return '直接访问'
+  }
+}
+
+export async function incrementPageContext(
+  site: string,
+  ctx: { path?: string; referrer?: string; country?: string },
+): Promise<void> {
+  const r = getRedis()
+  if (!r) return
+  const ops: Promise<unknown>[] = []
+  const path = normalizePath(ctx.path)
+  ops.push(r.hincrby(`traffic:path:${site}`, path, 1))
+  const ref = normalizeReferrer(ctx.referrer)
+  ops.push(r.hincrby(`traffic:ref:${site}`, ref, 1))
+  const cc = (ctx.country || '').toUpperCase().slice(0, 2)
+  if (cc) ops.push(r.hincrby(`traffic:geo:${site}`, cc, 1))
+  await Promise.all(ops)
+}
+
+/** 爬虫单独记账：以前是直接丢弃，现在既过滤统计又留一份「谁在爬」 */
+export async function incrementBotVisit(site: string, botName: string): Promise<void> {
+  const r = getRedis()
+  if (!r) return
+  await Promise.all([
+    r.hincrby(`traffic:bot:${site}`, botName.slice(0, 40), 1),
+    incr(`stats:bot:total:${site}`),
+    incr(todayKey(`stats:bot:daily:${site}`)),
+  ])
+}
+
+async function readHash(key: string): Promise<Record<string, number>> {
+  const r = getRedis()
+  if (!r) return {}
+  const raw = (await r.hgetall(key)) as Record<string, unknown> | null
+  if (!raw) return {}
+  const out: Record<string, number> = {}
+  for (const [k, v] of Object.entries(raw)) out[k] = Number(v) || 0
+  return out
+}
+
+/** 后台用：取各维度的 Top N（按计数倒序） */
+export async function getTrafficBreakdown(limit = 15): Promise<Record<string, TrafficBreakdown>> {
+  const sites: Record<string, string> = { os: '海外', cn: '国内' }
+  const result: Record<string, TrafficBreakdown> = {}
+  const top = (obj: Record<string, number>) =>
+    Object.fromEntries(
+      Object.entries(obj)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit),
+    )
+  for (const site of Object.keys(sites)) {
+    const [path, referrer, country, bot] = await Promise.all([
+      readHash(`traffic:path:${site}`),
+      readHash(`traffic:ref:${site}`),
+      readHash(`traffic:geo:${site}`),
+      readHash(`traffic:bot:${site}`),
+    ])
+    result[site] = {
+      path: top(path),
+      referrer: top(referrer),
+      country: top(country),
+      bot: top(bot),
+    }
+  }
+  return result
+}
+
 export async function incrementCompression(count: number, site: string = 'os'): Promise<void> {
   if (count <= 0) return
   await Promise.all([

@@ -27,7 +27,13 @@ export function PageViewTracker() {
     fetch('/api/admin/track', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ event: 'pageview', visitorId, host }),
+      body: JSON.stringify({
+        event: 'pageview',
+        visitorId,
+        host,
+        path: window.location.pathname,
+        referrer: document.referrer || '',
+      }),
     }).catch(() => {})
 
     // Affiliate click tracking (once per session)
