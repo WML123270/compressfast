@@ -33,6 +33,10 @@ interface WMsg {
   targetKB?: number
   resizeWidth?: number
   resizeHeight?: number
+  /** 'pad' = 按目标画布补白底，商品等比居中 */
+  fitMode?: 'contain' | 'pad'
+  padColor?: string
+  productFill?: number
   stripMetadata?: boolean
   rotation?: 0 | 90 | 180 | 270
   flipH?: boolean
@@ -109,6 +113,48 @@ async function resizeImage(img: ImageData, targetW: number, targetH: number): Pr
   const outCtx = outCanvas.getContext('2d')
   if (!outCtx) { bitmap.close(); throw new Error('Canvas创建失败') }
   outCtx.drawImage(bitmap, 0, 0, targetW, targetH)
+  bitmap.close()
+  return outCtx.getImageData(0, 0, targetW, targetH)
+}
+
+/**
+ * 电商主图：把图片等比放进 targetW×targetH 的画布，四周用 padColor 填充。
+ * 商品占画布比例由 fillRatio 控制（Amazon 建议 85%）。
+ * 放大上限 2 倍，避免把 500px 的小图硬撑成 2000px 的糊图。
+ */
+async function padToCanvas(
+  img: ImageData,
+  targetW: number,
+  targetH: number,
+  padColor: string,
+  fillRatio: number,
+): Promise<ImageData> {
+  const outCanvas = new OffscreenCanvas(targetW, targetH)
+  const outCtx = outCanvas.getContext('2d')
+  if (!outCtx) throw new Error('Canvas创建失败')
+
+  outCtx.fillStyle = padColor || '#ffffff'
+  outCtx.fillRect(0, 0, targetW, targetH)
+
+  const ratio = Math.min(Math.max(fillRatio || 0.85, 0.1), 1)
+  const scale = Math.min((targetW * ratio) / img.width, (targetH * ratio) / img.height, 2)
+  const w = Math.max(1, Math.round(img.width * scale))
+  const h = Math.max(1, Math.round(img.height * scale))
+  const x = Math.round((targetW - w) / 2)
+  const y = Math.round((targetH - h) / 2)
+
+  const srcCanvas = new OffscreenCanvas(img.width, img.height)
+  const srcCtx = srcCanvas.getContext('2d')
+  if (!srcCtx) throw new Error('Canvas创建失败')
+  srcCtx.putImageData(img, 0, 0)
+
+  const blob = await srcCanvas.convertToBlob({ type: 'image/png' })
+  const bitmap = await createImageBitmap(blob, {
+    resizeWidth: w,
+    resizeHeight: h,
+    resizeQuality: 'high',
+  })
+  outCtx.drawImage(bitmap, x, y, w, h)
   bitmap.close()
   return outCtx.getImageData(0, 0, targetW, targetH)
 }
@@ -369,6 +415,7 @@ async function compressRegular(
   quality: number,
   speed: number,
   lossless: boolean,
+  exactSize = false,
 ): Promise<{ buf: ArrayBuffer; size: number }> {
   // AVIF: use dedicated WASM encoder (handles its own quantization)
   if (outMime === 'image/avif') {
@@ -379,7 +426,8 @@ async function compressRegular(
   let workImg = img
 
   // Speed: 对超大图先预缩放（非无损模式）
-  if (!lossless) {
+  // exactSize（电商主图）不能预缩放，否则输出尺寸会和平台要求对不上
+  if (!lossless && !exactSize) {
     const preScale = getPreScale(speed, totalPx(img))
     if (preScale < 1) {
       workImg = scaleImageFast(workImg, preScale)
@@ -622,7 +670,7 @@ async function optimizeSvg(buffer: ArrayBuffer): Promise<ArrayBuffer> {
 function isSVG(t: string) { return t === 'image/svg+xml' }
 
 self.onmessage = async (e: MessageEvent<WMsg>) => {
-  const { id, fileBuffer, fileType, skipProcessing, quality, speed, lossless, outputFormat, targetKB, resizeWidth, resizeHeight, stripMetadata, watermark: wm } = e.data
+  const { id, fileBuffer, fileType, skipProcessing, quality, speed, lossless, outputFormat, targetKB, resizeWidth, resizeHeight, fitMode, padColor, productFill, stripMetadata, watermark: wm } = e.data
   try {
     // 主线程已处理好的结果（如 gifsicle 优化后的动画 GIF）：直接返回，保持格式不变
     if (skipProcessing) {
@@ -702,7 +750,10 @@ self.onmessage = async (e: MessageEvent<WMsg>) => {
     let img = await decodeImage(fileBuffer, fileType)
 
     // 用户指定的尺寸调整（先于压缩进行）
-    if ((resizeWidth && resizeWidth > 0) || (resizeHeight && resizeHeight > 0)) {
+    if (fitMode === 'pad' && resizeWidth && resizeWidth > 0 && resizeHeight && resizeHeight > 0) {
+      // 电商主图：固定画布 + 白底 + 商品占固定比例，不做等比留边
+      img = await padToCanvas(img, resizeWidth, resizeHeight, padColor || '#ffffff', productFill || 0.85)
+    } else if ((resizeWidth && resizeWidth > 0) || (resizeHeight && resizeHeight > 0)) {
       const { w, h } = calcResizeDims(img.width, img.height, resizeWidth || 0, resizeHeight || 0)
       if (w < img.width || h < img.height) {
         img = await resizeImage(img, w, h)
@@ -726,7 +777,7 @@ self.onmessage = async (e: MessageEvent<WMsg>) => {
     let metadataStripped = false
 
     if (!targetBytes) {
-      const r = await compressRegular(img, outMime, quality, speed, lossless)
+      const r = await compressRegular(img, outMime, quality, speed, lossless, fitMode === 'pad')
       resultBuf = r.buf; resultSize = r.size
       metadataStripped = shouldStrip
     } else {
@@ -739,6 +790,7 @@ self.onmessage = async (e: MessageEvent<WMsg>) => {
       const sameFormat = outMime === fileType || (isJPEG(outMime) && isJPEG(fileType))
       const transformed = Boolean(
         resizeWidth || resizeHeight || rotation || flipH || flipV ||
+        fitMode === 'pad' ||
         (wm && wm.enabled && wm.type !== 'none'),
       )
       if (sameFormat && !transformed && resultSize >= fileBuffer.byteLength) {

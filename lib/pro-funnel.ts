@@ -22,6 +22,7 @@ export type ProSource =
   | 'preset_manager'
   | 'watermark'
   | 'scene_presets'
+  | 'platform_presets'
   | 'home_cta'
   | 'hero_cta'
   | 'table_cta'

@@ -37,6 +37,16 @@ export interface CompressionOptions {
   resizeHeight: number
   /** 清除照片元数据（EXIF/GPS/相机信息），默认开启 */
   stripMetadata: boolean
+  /**
+   * 尺寸适配方式
+   * - contain：等比缩放到边界内（默认，不留白）
+   * - pad：按目标画布填充背景色，商品等比居中（电商主图用）
+   */
+  fitMode?: 'contain' | 'pad'
+  /** pad 模式的背景色，默认纯白 #ffffff */
+  padColor?: string
+  /** pad 模式下商品占画布的比例，0.85 = 85% */
+  productFill?: number
 }
 
 export const DEFAULT_OPTIONS: CompressionOptions = {
@@ -48,6 +58,7 @@ export const DEFAULT_OPTIONS: CompressionOptions = {
   resizeWidth: 0,
   resizeHeight: 0,
   stripMetadata: true,
+  fitMode: 'contain',
 }
 
 export interface Limits {

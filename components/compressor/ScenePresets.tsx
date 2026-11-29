@@ -61,10 +61,11 @@ export function ScenePresets() {
               && options.outputFormat === sceneOpts.outputFormat
               && options.resizeWidth === sceneOpts.resizeWidth
               && options.resizeHeight === sceneOpts.resizeHeight
+              && options.fitMode !== 'pad'
             return (
               <button
                 key={key}
-                onClick={() => setOptions({ ...sceneOpts, targetKB: 0 })}
+                onClick={() => setOptions({ ...sceneOpts, targetKB: 0, fitMode: 'contain' })}
                 title={t(descKey as any) || ''}
                 className={[
                   'flex sm:flex-col items-center sm:items-center gap-2 sm:gap-1 p-3 sm:p-2.5 rounded-xl border-2 transition-all duration-200 text-left',

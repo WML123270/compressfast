@@ -4,6 +4,7 @@ import { useCompressionStore } from '@/lib/store/compression-store'
 import { Settings2 } from 'lucide-react'
 import { useT } from '@/lib/i18n/context'
 import { QualityPresets } from './QualityPresets'
+import { PlatformPresets } from './PlatformPresets'
 import { ScenePresets } from './ScenePresets'
 import { QualitySpeedControls } from './QualitySpeedControls'
 import { CompressionModeToggle } from './CompressionModeToggle'
@@ -40,6 +41,7 @@ export function CompressionControls() {
       {!options.targetKB && (
         <>
           <QualityPresets />
+          <PlatformPresets />
           <ScenePresets />
           <QualitySpeedControls />
         </>

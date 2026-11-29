@@ -39,7 +39,7 @@ await page.locator('a[href$="/pro"]').filter({ hasText: '升级解锁' }).first(
 await page.waitForTimeout(1200)
 check('进入 Pro 页', page.url().includes('/pro'))
 const clicks = trackBodies.filter(b => b.event === 'pro' && b.proStage === 'click')
-check('水印入口埋点', clicks.some(b => b.source === 'watermark' || b.source === 'scene_presets'), JSON.stringify(clicks.map(c => c.source)))
+check('Pro 入口埋点', clicks.some(b => ['watermark', 'scene_presets', 'platform_presets'].includes(b.source)), JSON.stringify(clicks.map(c => c.source)))
 
 // ---- 文件超限时给升级入口 ----
 const page2 = await ctx.newPage()
