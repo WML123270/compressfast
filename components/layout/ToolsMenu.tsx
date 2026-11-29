@@ -28,11 +28,16 @@ const GROUPS: { key: string; label: { en: string; zh: string }; slugs: string[] 
     slugs: ['convert-to-webp', 'jpg-to-webp', 'png-to-webp', 'gif-to-webp', 'heic-to-webp', 'avif-to-webp'],
   },
   {
+    key: 'to-avif',
+    label: { en: 'To AVIF (Pro)', zh: '转 AVIF（Pro）' },
+    slugs: ['jpg-to-avif', 'png-to-avif'],
+  },
+  {
     key: 'to-jpg-png',
     label: { en: 'To JPG / PNG', zh: '转 JPG / PNG' },
     slugs: [
       'convert-jpg-to-png', 'png-to-jpg', 'webp-to-png', 'webp-to-jpg', 'svg-to-png',
-      'heic-to-jpg', 'heic-to-png', 'avif-to-jpg', 'avif-to-png',
+      'heic-to-jpg', 'heic-to-png', 'avif-to-jpg', 'avif-to-png', 'tiff-to-jpg',
     ],
   },
   {

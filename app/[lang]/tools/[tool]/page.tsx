@@ -119,10 +119,25 @@ export default function ToolPage({ params }: Props) {
         </p>
       </section>
 
+      {/* Page-level notice (e.g. AVIF is Pro-only, TIFF multi-page limit) */}
+      {tool.callout && (
+        <section className="p-3.5 sm:p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900 leading-relaxed">
+          <p>{isZh ? tool.callout.zh : tool.callout.en}</p>
+          {tool.callout.pro && (
+            <Link
+              href={`/${params.lang}/pro`}
+              className="inline-block mt-1.5 font-semibold text-amber-800 underline underline-offset-2 hover:text-amber-900"
+            >
+              {isZh ? '查看 Pro 权益 →' : 'See Pro benefits →'}
+            </Link>
+          )}
+        </section>
+      )}
+
       {/* Interactive Tool Area */}
       {SpecialClient
         ? <SpecialClient />
-        : <ToolClient defaultSettings={tool.defaultSettings} />}
+        : <ToolClient key={params.tool} defaultSettings={tool.defaultSettings} />}
 
       {/* Content Intro — explains what this tool does with SEO-rich text */}
       <section className="prose prose-sm max-w-none text-gray-700 leading-relaxed space-y-3">

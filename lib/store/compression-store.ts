@@ -6,6 +6,14 @@ import { getDeviceFingerprint } from '@/lib/device-fingerprint'
 
 const IS_CN = isCnDeploy()
 import { generateId, getCompressionRatio } from '@/lib/compression/utils'
+import { isTIFF } from '@/lib/compression/tiff'
+
+/** 占位缩略图：TIFF 解码完成前显示，避免 <img> 出现破图图标 */
+const TIFF_PREVIEW_PLACEHOLDER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">' +
+  '<rect width="64" height="64" rx="8" fill="#e5e7eb"/>' +
+  '<text x="32" y="38" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#6b7280" text-anchor="middle">TIFF</text></svg>'
+)
 
 /** SSR-safe localStorage reader — validates stored value is a plain object before merging */
 function readStored<T>(key: string, fallback: T): T {
@@ -371,7 +379,7 @@ export const useCompressionStore = create<CompressionState>((set, get) => ({
     }
 
     const toAdd = allowFiles.slice(0, remaining).filter(f => {
-      if (!f.type.startsWith('image/')) return false
+      if (!f.type.startsWith('image/') && !isTIFF(f)) return false
       if (f.size > limits.maxSizePerFile) return false
       return true
     })
@@ -383,7 +391,7 @@ export const useCompressionStore = create<CompressionState>((set, get) => ({
       compressedSize: null,
       compressedBlob: null,
       status: 'pending',
-      previewUrl: URL.createObjectURL(file),
+      previewUrl: isTIFF(file) ? TIFF_PREVIEW_PLACEHOLDER : URL.createObjectURL(file),
       width: 0,
       height: 0,
       rotation: 0,
@@ -396,6 +404,23 @@ export const useCompressionStore = create<CompressionState>((set, get) => ({
     // 异步读取图片尺寸（不阻塞 UI）
     toAdd.forEach((file, i) => {
       const id = imageFiles[i].id
+
+      // TIFF：浏览器无法直接显示，用 UTIF 解码成 PNG 缩略图
+      if (isTIFF(file)) {
+        import('@/lib/compression/tiff').then(({ createTIFFPreview }) => createTIFFPreview(file)).then(({ url, width, height }) => {
+          const stillThere = get().files.some(f => f.id === id)
+          if (!stillThere) { URL.revokeObjectURL(url); return }
+          set({
+            files: get().files.map(f =>
+              f.id === id ? { ...f, previewUrl: url, width, height } : f
+            ),
+          })
+        }).catch(() => {
+          // 保留 TIFF 占位图；压缩时会给出具体错误
+        })
+        return
+      }
+
       createImageBitmap(file).then(bitmap => {
         set({
           files: get().files.map(f =>
@@ -580,7 +605,7 @@ export const useCompressionStore = create<CompressionState>((set, get) => ({
       file.file.arrayBuffer().then(async (buffer) => {
         // HEIC → PNG on main thread (heic2any needs window, not in Worker)
         let fileBuffer = buffer
-        let fileType = file.file.type
+        let fileType = isTIFF(file.file) ? 'image/tiff' : file.file.type
         if (isHEIC(fileType)) {
           try {
             fileBuffer = await decodeHEICOnMain(buffer)
@@ -775,7 +800,7 @@ export const useCompressionStore = create<CompressionState>((set, get) => ({
 
     file.file.arrayBuffer().then(async (buffer) => {
         let fileBuffer = buffer
-        let fileType = file.file.type
+        let fileType = isTIFF(file.file) ? 'image/tiff' : file.file.type
         if (isHEIC(fileType)) {
           try {
             fileBuffer = await decodeHEICOnMain(buffer)

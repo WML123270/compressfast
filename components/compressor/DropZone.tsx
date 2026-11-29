@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useDropzone, type FileRejection } from 'react-dropzone'
 import { AlertCircle, Loader2, Camera, Crown } from 'lucide-react'
 import { useCompressionStore } from '@/lib/store/compression-store'
+import { isTIFF } from '@/lib/compression/tiff'
 import { getLimits, getMonthlyFreeQuota, getMonthlyQuota } from '@/lib/compression/types'
 import { formatFileSize } from '@/lib/compression/utils'
 import { useT } from '@/lib/i18n/context'
@@ -21,6 +22,7 @@ const ACCEPT = {
   'image/bmp': ['.bmp'],
   'image/svg+xml': ['.svg'],
   'image/heic': ['.heic', '.heif'],
+  'image/tiff': ['.tif', '.tiff'],
 }
 
 export function DropZone() {
@@ -43,7 +45,7 @@ export function DropZone() {
     setError(null)
     setLimitHit(false)
 
-    const imageFiles = Array.from(capturedFiles).filter(f => f.type.startsWith('image/'))
+    const imageFiles = Array.from(capturedFiles).filter(f => f.type.startsWith('image/') || isTIFF(f))
     if (imageFiles.length === 0) {
       setError(t('dropzone.error.imagesOnly'))
       return
@@ -83,7 +85,7 @@ export function DropZone() {
         else setError(t('dropzone.error.invalid'))
         return
       }
-      const imageFiles = acceptedFiles.filter(f => f.type.startsWith('image/'))
+      const imageFiles = acceptedFiles.filter(f => f.type.startsWith('image/') || isTIFF(f))
       if (imageFiles.length === 0) {
         setError(t('dropzone.error.imagesOnly'))
         return

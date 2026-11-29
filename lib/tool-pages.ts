@@ -38,6 +38,8 @@ export interface ToolPageData {
   detailedGuideEn?: string   // ~500-800 word usage guide, rendered as rich text
   detailedGuideZh?: string
   relatedTools: string[]
+  /** 页面顶部提示（如 AVIF 为 Pro 功能、TIFF 多页限制），pro=true 时附带升级链接 */
+  callout?: { en: string; zh: string; pro?: boolean }
 }
 
 export const TOOLS: Record<string, ToolPageData> = {
@@ -812,7 +814,7 @@ The trade-off is file size: PNGs will be larger than the HEIC originals (typical
 5. 何时使用HEIC→PNG——(a) 照片编辑工作流：转PNG后在Photoshop/GIMP中编辑，保存无世代损失。(b) 存档：PNG是稳定、文档完备的格式，未来几十年都可读。HEIC较新且有专利负担。(c) 截图和UI：iOS截图转PNG受益于无损锐度——文字保持清晰。(d) 打印：专业打印服务期望PNG或TIFF，不接受HEIC。
 
 取舍在于文件大小：PNG会比HEIC原文件大（通常3-5倍）。如果文件大小是首要考量，改用HEIC转JPG转换器，在体积小得多的同时画质依然优秀。`,
-    relatedTools: ['heic-to-jpg', 'compress-png', 'convert-jpg-to-png', 'webp-to-png'],
+    relatedTools: ['tiff-to-jpg', 'heic-to-jpg', 'convert-jpg-to-png', 'webp-to-png'],
   },
 
   'compress-svg': {
@@ -1002,7 +1004,7 @@ Converting your JPG images to WebP is one of the highest-ROI optimizations you c
 4. 批量转换策略——分批转换整个图片库。从流量最高的页面开始（首页、热门博客文章、产品列表）——这些带来最大影响。极速压图的 30 张批量限制（Pro 版 500 张）让这变得切实可行，无需任何服务器端设置。
 
 5. 隐私优势——基于服务器的 WebP 转换器要求上传图片到它们的服务器。极速压图在本地运行浏览器的原生 WebP 编码器——文件永不离开你的设备。这对未发布的产品照片、客户作品和任何专有图片至关重要。`,
-    relatedTools: ['convert-to-webp', 'compress-jpeg', 'png-to-webp', 'png-to-jpg'],
+    relatedTools: ['convert-to-webp', 'jpg-to-avif', 'compress-jpeg', 'png-to-jpg'],
   },
 
   'png-to-webp': {
@@ -1064,7 +1066,7 @@ Converting PNG to WebP is the single most impactful optimization for websites he
 4. 批量转换工作流——拖入 30 张 PNG（图标、截图、Logo），选 WebP 输出，选择无损或有损模式，点压缩。所有文件并行转换。结果：一个包含 WebP 文件的 ZIP，透明保留、文件大小缩减 50-80%，准备好用于你的网站。
 
 5. 底线——如果你有一个包含 PNG 图片的网站且在意加载时间，转 WebP 是你能做的投资回报率最高的改变。它不需要后端改动、不需要 CDN 配置、不需要服务器端处理。只需转换、上传，再加一行 <picture> 降级代码覆盖老旧浏览器即可。`,
-    relatedTools: ['convert-to-webp', 'compress-png', 'jpg-to-webp', 'png-to-jpg'],
+    relatedTools: ['convert-to-webp', 'png-to-avif', 'jpg-to-webp', 'png-to-jpg'],
   },
 
   'svg-to-png': {
@@ -1265,7 +1267,7 @@ The trade-off to know: JPG cannot match AVIF's compression efficiency, so a conv
 4. 批量工作流——拖入最多30张AVIF，选择85%画质JPG输出，点击压缩。所有文件并行转换。单个ZIP下载所有即用JPG。
 
 需要了解的代价：JPG无法匹敌AVIF的压缩效率，所以转换后的JPG会比源AVIF稍大（或同等体积下画质略低）。这是通用兼容性的代价。对于想保持小体积的网页使用，转WebP往往是更好的选择。`,
-    relatedTools: ['avif-to-webp', 'avif-to-png', 'convert-to-webp', 'compress-jpeg'],
+    relatedTools: ['jpg-to-avif', 'avif-to-webp', 'avif-to-png', 'convert-to-webp'],
   },
 
   'avif-to-png': {
@@ -1926,6 +1928,182 @@ Limits and safeguards: up to 30 images, 30MB each. When a collage would exceed t
 
 限制与保护：最多 30 张，单张不超过 30MB。当拼图超过浏览器画布内存时，工具会自动等比缩小并在预览中提示；减少图片数量即可恢复最高分辨率。所有处理都留在你的设备上。`,
     relatedTools: ['image-to-pdf', 'crop-image', 'resize-image', 'compress-images'],
+  },
+
+  'jpg-to-avif': {
+    slug: 'jpg-to-avif',
+    titleEn: 'Convert JPG to AVIF Online — 50% Smaller, Pro AVIF Encoder | CompressFast',
+    titleZh: '在线JPG转AVIF — 体积再小50%（Pro）| 极速压图',
+    descriptionEn: 'Convert JPG/JPEG to AVIF in your browser. AVIF is 30-50% smaller than JPEG at the same visual quality. AVIF encoding is a Pro feature; free users can compress any format or convert to WebP. No upload, up to 500 files per batch with Pro.',
+    descriptionZh: '在浏览器中把 JPG/JPEG 转为 AVIF，同等视觉质量下体积比 JPEG 小 30-50%。AVIF 编码属于 Pro 功能；免费用户仍可正常压缩或转 WebP。全程不上传，Pro 每批最多 500 张。',
+    keywords: ['jpg to avif', 'convert jpg to avif', 'jpeg to avif', 'jpg to avif converter', 'convert jpeg to avif online', 'jpg to avif free', 'avif converter', 'jpeg to avif converter', 'jpg转avif', 'jpeg转avif'],
+    heroTitleEn: 'Convert JPG to AVIF Online',
+    heroTitleZh: '在线 JPG 转 AVIF',
+    heroSubEn: 'AVIF is 30-50% smaller than JPEG at the same visual quality. Encoded locally in your browser — AVIF output is part of Pro.',
+    heroSubZh: '同等视觉质量下 AVIF 比 JPEG 小 30-50%。在浏览器本地编码——AVIF 输出属于 Pro 功能。',
+    targetFormat: 'avif',
+    defaultSettings: { quality: 60, outputFormat: 'avif', speed: 5, stripMetadata: true },
+    callout: {
+      en: 'AVIF encoding is a Pro feature. Free users can still compress images here and convert to WebP — WebP is also 25-35% smaller than JPEG and works in 96%+ of browsers. Choose AVIF when you control the delivery stack and can add a <picture> fallback for older devices.',
+      zh: 'AVIF 编码是 Pro 功能。免费用户仍可在此压缩图片并转成 WebP——WebP 同样比 JPEG 小 25-35%，且 96%+ 浏览器支持。只有当你掌控图片分发链路、能为旧设备加 <picture> 降级时，AVIF 才是刚需。',
+      pro: true,
+    },
+    benefits: [
+      { icon: '📉', titleEn: '30-50% Smaller', titleZh: '体积小 30-50%', descEn: 'AVIF uses the AV1 codec to deliver the same perceived quality at roughly half the file size of JPEG — faster pages and lower bandwidth.', descZh: 'AVIF 使用 AV1 编码，在同等感知画质下体积约为 JPEG 的一半——页面更快、带宽更省。' },
+      { icon: '🏆', titleEn: 'Best Quality per Byte', titleZh: '同体积画质最佳', descEn: 'At low bitrates AVIF keeps detail and gradients that JPEG turns into blocky artifacts. Ideal for photography, storefronts and hero images.', descZh: '低码率下 AVIF 仍能保留细节和渐变，而 JPEG 容易出现方块噪点。适合摄影、电商主图和横幅大图。' },
+      { icon: '🔒', titleEn: '100% Local Encoding', titleZh: '100% 本地编码', descEn: 'Files are decoded and encoded inside a Web Worker on your device. Nothing is uploaded — verify in DevTools Network.', descZh: '文件在你的设备上由 Web Worker 解码和编码，全程不上传——可在 DevTools Network 中自行验证。' },
+    ],
+    howTo: [
+      { step: 1, titleEn: 'Drop JPG Files', titleZh: '拖入 JPG 图片', descEn: 'Drag JPG/JPEG photos into the upload area, click to browse, or paste with Ctrl+V.', descZh: '把 JPG/JPEG 照片拖进上传区、点击选择，或 Ctrl+V 粘贴。' },
+      { step: 2, titleEn: 'Choose AVIF Output', titleZh: '选择 AVIF 输出', descEn: 'Select AVIF in the output format row. Pro unlocks the encoder; free users can switch to WebP for a similar size win.', descZh: '在输出格式中选择 AVIF。Pro 解锁编码器；免费用户可改选 WebP，同样能显著减小体积。' },
+      { step: 3, titleEn: 'Set Quality and Download', titleZh: '设置画质并下载', descEn: 'Quality 55-65 is the web sweet spot for AVIF. Compress, compare before/after, then download each file or the ZIP.', descZh: 'AVIF 的网页甜点画质是 55-65。压缩后可对比前后效果，再逐张下载或打包 ZIP。' },
+    ],
+    faqs: [
+      { qEn: 'Is JPG to AVIF conversion free?', qZh: 'JPG 转 AVIF 免费吗？', aEn: 'AVIF encoding is part of CompressFast Pro ($24.99 one-time). The rest of the compressor is free: you can upload JPGs, compress them in their original format, or convert to WebP at no cost. If you need AVIF output, Pro unlocks it permanently, with 500 files per batch and 50MB per file.', aZh: 'AVIF 编码属于极速压图 Pro（$24.99 一次性买断）。压缩器的其他功能免费：你可以上传 JPG、按原格式压缩，或免费转成 WebP。如果需要 AVIF 输出，Pro 可永久解锁，并支持每批 500 张、单张 50MB。' },
+      { qEn: 'Why convert JPG to AVIF?', qZh: '为什么要把 JPG 转成 AVIF？', aEn: 'File size. AVIF is typically 30-50% smaller than JPEG at the same visual quality, and around 20-30% smaller than WebP. For a site with heavy photography, switching the largest images to AVIF can cut image payload by a third or more, which improves Largest Contentful Paint and mobile data usage.', aZh: '为了体积。同等视觉质量下 AVIF 通常比 JPEG 小 30-50%，比 WebP 再小约 20-30%。对于图片较多的网站，把最大的几张图换成 AVIF 往往能把图片总负载削减三分之一以上，直接改善 LCP 和移动流量消耗。' },
+      { qEn: 'How much smaller will my JPG be after converting to AVIF?', qZh: 'JPG 转 AVIF 后能小多少？', aEn: 'Most photos shrink 30-50% at comparable quality. The exact gain depends on content: photos with smooth gradients and fine detail benefit most; already heavily compressed or tiny JPEGs may save less. Compare the before/after sizes shown on each card — if the AVIF is not smaller, keep the JPEG.', aZh: '大多数照片在同等画质下能小 30-50%。具体取决于内容：渐变细腻、细节丰富的照片收益最大；已经被压得很狠或本身很小的 JPEG 收益有限。请对比卡片上的前后体积——如果 AVIF 反而更大，就保留 JPEG。' },
+      { qEn: 'What quality setting should I use for AVIF?', qZh: 'AVIF 用什么画质参数好？', aEn: 'For web photos, 55-65 is the sweet spot — visually comparable to JPEG at 80-85 but much smaller. Use 70-80 for portfolios and product detail shots, and 45-55 for thumbnails or backgrounds. AVIF quality numbers are not directly comparable to JPEG quality numbers.', aZh: '网页照片建议 55-65——视觉上接近 JPEG 80-85 的画质，体积却小得多。作品集和商品细节图用 70-80，缩略图和背景图用 45-55。AVIF 的画质数字不能和 JPEG 的画质数字直接对比。' },
+      { qEn: 'Which browsers and devices support AVIF?', qZh: '哪些浏览器和设备支持 AVIF？', aEn: 'Chrome 85+, Edge 85+, Firefox 93+ and Safari 16+ (iOS 16+) support AVIF. That covers most current traffic, but older Android browsers, iOS 15 and below, and many desktop image viewers cannot open it. Serve AVIF through a <picture> element with JPEG or WebP fallbacks if you need full coverage.', aZh: 'Chrome 85+、Edge 85+、Firefox 93+、Safari 16+（iOS 16+）支持 AVIF。这覆盖了当前大部分流量，但旧版安卓浏览器、iOS 15 及以下和许多桌面看图软件打不开。若需全覆盖，请用 <picture> 提供 JPEG/WebP 降级。' },
+      { qEn: 'Does converting JPG to AVIF lose quality?', qZh: 'JPG 转 AVIF 会损失画质吗？', aEn: 'AVIF is a lossy format, so some information is discarded — but at the recommended quality the difference is hard to see, and AVIF usually preserves gradients and fine detail better than JPEG at the same file size. Keep your original JPEGs as masters; each re-encode adds generation loss.', aZh: 'AVIF 是有损格式，会丢弃部分信息——但推荐画质下肉眼很难看出差异，且同等体积时 AVIF 通常比 JPEG 更好地保留渐变和细节。请保留原始 JPEG 作为母版；每次重新编码都会累积世代损失。' },
+      { qEn: 'Can I batch convert JPG to AVIF?', qZh: '能批量把 JPG 转 AVIF 吗？', aEn: 'Yes with Pro: up to 500 files per batch, processed in parallel Web Workers. Download everything as one ZIP. Free users can batch-compress up to 20 files per run in the original format or WebP.', aZh: 'Pro 可以：每批最多 500 张，由多个 Web Worker 并行处理，可打包成一个 ZIP 下载。免费用户每轮最多批量压缩 20 张（原格式或 WebP）。' },
+      { qEn: 'Should I use AVIF or WebP for my website?', qZh: '网站该用 AVIF 还是 WebP？', aEn: 'Use AVIF for your largest, most important images when you can add a fallback, and WebP for everything else. WebP is supported by 96%+ of browsers and is much easier to deploy; AVIF wins on size but needs a <picture> fallback for older devices. Many teams ship both: AVIF first, WebP second, JPEG last.', aZh: '如果能加降级，最大的重点图用 AVIF，其余用 WebP。WebP 有 96%+ 浏览器支持、部署简单；AVIF 体积更小，但需要为旧设备准备 <picture> 降级。很多团队会同时输出：AVIF 优先、WebP 次之、JPEG 兜底。' },
+    ],
+    detailedGuideEn: `AVIF is the newest mainstream image format, built on the AV1 video codec. Its promise is simple: the same visual quality at a much smaller file size. Independent benchmarks and Google's own studies put AVIF at roughly 30-50% smaller than JPEG and about 20-30% smaller than WebP for photographic content. For a website, that translates directly into faster Largest Contentful Paint, less mobile data usage, and lower CDN bills.
+
+Converting a JPG to AVIF is therefore one of the highest-leverage image optimizations available in 2026. The workflow in CompressFast is deliberately simple: drop your JPGs, pick AVIF as the output format, choose a quality level, and compress. Everything runs locally in your browser using a WebAssembly AVIF encoder, so unreleased product photos and client work never leave your device.
+
+Quality guidance matters more with AVIF than with JPEG because the scales are not comparable. A quality of 60 in AVIF usually looks like JPEG at 80-85, while being dramatically smaller. Start at 60 for general web photos, move to 70-80 for portfolios and product close-ups, and drop to 45-55 for thumbnails and decorative backgrounds. Always compare the before/after preview and the file sizes shown on each card — if a particular image does not shrink, keep the original.
+
+The catch is compatibility. AVIF is supported by Chrome 85+, Edge 85+, Firefox 93+ and Safari 16+ (iOS 16+), which covers most modern traffic, but older Android browsers and iOS 15 devices cannot display it. That is why production sites usually serve AVIF through a <picture> element with WebP or JPEG fallbacks. If you cannot control the delivery layer — social platforms, marketplaces, email, documents — AVIF is usually the wrong output; use JPEG or WebP instead.
+
+AVIF encoding is a Pro feature in CompressFast. Pro is a one-time $24.99 purchase that also raises batch limits to 500 files and 50MB per file, and unlocks the other Pro tools. Free users can still compress images on this page and convert to WebP, which delivers a similar size win with much broader support. If you only need occasional AVIF files, WebP is often the pragmatic choice; if you run a site with large photography, Pro plus a <picture> fallback is the better long-term setup.`,
+    detailedGuideZh: `AVIF 是最新的主流图片格式，基于 AV1 视频编码。它的承诺很直接：同样的视觉质量，小得多的文件体积。独立测试和 Google 自己的研究都显示，照片类内容中 AVIF 通常比 JPEG 小 30-50%，比 WebP 再小约 20-30%。对网站来说，这直接转化为更快的 LCP、更少的移动流量和更低的 CDN 账单。
+
+因此，把 JPG 转成 AVIF 是 2026 年性价比最高的图片优化之一。极速压图的流程刻意做得简单：拖入 JPG、选择 AVIF 输出、设定画质、点击压缩。全部在浏览器里通过 WebAssembly AVIF 编码器完成，未发布的产品图、客户作品都不会离开你的设备。
+
+AVIF 的画质参数需要特别说明，因为它的数字不能和 JPEG 直接对比。AVIF 质量 60 通常相当于 JPEG 80-85 的观感，体积却小得多。网页普通照片从 60 起步，作品集和商品特写用 70-80，缩略图和装饰性背景用 45-55。务必对比每张卡片的前后预览和体积——如果某张图转 AVIF 后反而更大，就保留原图。
+
+代价是兼容性。Chrome 85+、Edge 85+、Firefox 93+、Safari 16+（iOS 16+）支持 AVIF，覆盖了大部分现代流量，但旧版安卓浏览器和 iOS 15 设备无法显示。因此生产网站通常用 <picture> 元素提供 AVIF，并用 WebP 或 JPEG 兜底。如果你无法控制分发链路——社交媒体、电商平台、邮件、文档——AVIF 通常不是正确输出，应该用 JPEG 或 WebP。
+
+AVIF 编码在极速压图中属于 Pro 功能。Pro 是一次性 $24.99 买断，同时把批量上限提升到 500 张、单张 50MB，并解锁其他 Pro 工具。免费用户仍可在此页压缩图片并转 WebP——体积收益接近，兼容性却好得多。如果只是偶尔需要 AVIF 文件，WebP 往往是更务实的选择；如果你运营图片量大的网站，Pro 加 <picture> 降级才是长期方案。`,
+    relatedTools: ['png-to-avif', 'jpg-to-webp', 'avif-to-jpg', 'convert-to-webp'],
+  },
+
+  'png-to-avif': {
+    slug: 'png-to-avif',
+    titleEn: 'Convert PNG to AVIF Online — Keep Transparency (Pro) | CompressFast',
+    titleZh: '在线PNG转AVIF — 保留透明背景（Pro）| 极速压图',
+    descriptionEn: 'Convert PNG to AVIF in your browser with transparency preserved. AVIF cuts PNG size by 40-70% at web quality. AVIF encoding is a Pro feature; free users can compress or convert to WebP. No upload.',
+    descriptionZh: '在浏览器中把 PNG 转为 AVIF，完整保留透明背景。网页画质下 AVIF 可比 PNG 小 40-70%。AVIF 编码属于 Pro 功能；免费用户仍可压缩或转 WebP。全程不上传。',
+    keywords: ['png to avif', 'convert png to avif', 'png to avif converter', 'png to avif transparent', 'convert png to avif online', 'png to avif free', 'png to avif keep transparency', 'png转avif'],
+    heroTitleEn: 'Convert PNG to AVIF Online',
+    heroTitleZh: '在线 PNG 转 AVIF',
+    heroSubEn: 'Keep transparency, cut file size by 40-70%. Encoded locally in your browser — AVIF output is part of Pro.',
+    heroSubZh: '保留透明通道，体积减小 40-70%。浏览器本地编码——AVIF 输出属于 Pro 功能。',
+    targetFormat: 'avif',
+    defaultSettings: { quality: 60, outputFormat: 'avif', speed: 5, stripMetadata: true },
+    callout: {
+      en: 'AVIF encoding is a Pro feature. Free users can still convert PNG to WebP here — WebP keeps transparency, is supported by 96%+ of browsers, and is usually 40-80% smaller than PNG. AVIF goes further on size but needs a <picture> fallback for older devices.',
+      zh: 'AVIF 编码是 Pro 功能。免费用户仍可在此把 PNG 转成 WebP——WebP 保留透明、96%+ 浏览器支持，通常比 PNG 小 40-80%。AVIF 体积更小，但需要为旧设备准备 <picture> 降级。',
+      pro: true,
+    },
+    benefits: [
+      { icon: '🎨', titleEn: 'Transparency Preserved', titleZh: '透明通道保留', descEn: 'Unlike JPEG, AVIF keeps the alpha channel. Logos, icons and UI assets stay transparent while shrinking dramatically.', descZh: '与 JPEG 不同，AVIF 保留 alpha 通道。Logo、图标和 UI 素材保持透明，同时体积大幅缩小。' },
+      { icon: '📉', titleEn: '40-70% Smaller', titleZh: '体积小 40-70%', descEn: 'PNG is lossless but heavy. At web quality, AVIF produces a fraction of the size with no visible difference for most graphics.', descZh: 'PNG 无损但体积大。网页画质下，AVIF 对大多数图形能把体积压到很小，肉眼几乎看不出差异。' },
+      { icon: '🔒', titleEn: 'No Upload', titleZh: '无需上传', descEn: 'Decoding and AVIF encoding happen in your browser. Your artwork never reaches a server.', descZh: '解码和 AVIF 编码都在浏览器内完成，设计稿不会经过任何服务器。' },
+    ],
+    howTo: [
+      { step: 1, titleEn: 'Upload PNG Files', titleZh: '上传 PNG 文件', descEn: 'Drag PNG images — including transparent ones — into the upload area, or paste with Ctrl+V.', descZh: '把 PNG 图片（包括带透明背景的）拖入上传区，或 Ctrl+V 粘贴。' },
+      { step: 2, titleEn: 'Choose AVIF Output', titleZh: '选择 AVIF 输出', descEn: 'Select AVIF in the output format row. Pro unlocks the encoder; free users can switch to WebP and keep transparency.', descZh: '在输出格式中选择 AVIF。Pro 解锁编码器；免费用户可改选 WebP，同样保留透明。' },
+      { step: 3, titleEn: 'Download AVIF Files', titleZh: '下载 AVIF 文件', descEn: 'Use 60-70 quality for graphics and UI. Download individually or as a ZIP, transparency intact.', descZh: '图形和 UI 建议 60-70 画质。逐张下载或打包 ZIP，透明通道完整保留。' },
+    ],
+    faqs: [
+      { qEn: 'Does PNG to AVIF keep transparency?', qZh: 'PNG 转 AVIF 会保留透明吗？', aEn: 'Yes. AVIF supports an alpha channel in both lossy and lossless modes. Transparent logos, icons and UI elements stay transparent after conversion — unlike JPEG, which fills transparent areas with white.', aZh: '会。AVIF 在有损和无损模式下都支持 alpha 通道。透明 Logo、图标和 UI 元素转换后仍然透明——这一点与 JPEG 不同，JPEG 会把透明区域填成白色。' },
+      { qEn: 'Is PNG to AVIF conversion free?', qZh: 'PNG 转 AVIF 免费吗？', aEn: 'AVIF encoding is part of Pro ($24.99 one-time). Free users can still use this page to compress PNGs or convert them to WebP, which also preserves transparency and is supported by 96%+ of browsers. Pro adds AVIF output, 500 files per batch and 50MB per file.', aZh: 'AVIF 编码属于 Pro（$24.99 一次性买断）。免费用户仍可在此页压缩 PNG 或转成 WebP——同样保留透明，且 96%+ 浏览器支持。Pro 增加 AVIF 输出、每批 500 张和单张 50MB。' },
+      { qEn: 'How much smaller is AVIF than PNG?', qZh: 'AVIF 比 PNG 小多少？', aEn: 'For photographic PNGs, 50-80% smaller. For logos, icons and flat graphics, 40-70% is typical. Very small PNGs (under 10KB) may not shrink much because of container overhead — compare the before/after sizes and keep whichever is smaller.', aZh: '照片类 PNG 通常小 50-80%；Logo、图标和扁平图形常见 40-70%。非常小的 PNG（10KB 以下）受容器开销影响可能收益有限——对比前后体积，保留更小的那个。' },
+      { qEn: 'What quality should I use for PNG to AVIF?', qZh: 'PNG 转 AVIF 用什么画质？', aEn: 'Use 60-70 for logos and UI graphics, 70-80 for detailed illustrations, and 50-60 for large decorative images. Text and sharp edges are the first things to show artifacts at low quality, so zoom in on the preview before downloading UI assets.', aZh: 'Logo 和 UI 图形用 60-70，细节丰富的插画用 70-80，大尺寸装饰图用 50-60。文字和锐利边缘在低画质下最容易出现伪影，下载 UI 素材前请放大预览检查。' },
+      { qEn: 'Should I use lossless AVIF for PNG conversion?', qZh: 'PNG 转 AVIF 要用无损模式吗？', aEn: 'Usually not for the web. Lossless AVIF is mathematically lossless but often larger than the PNG source and much slower to encode. Use it only when every pixel must be preserved. For normal web graphics, lossy AVIF at 60-70 looks identical and is far smaller. If you truly need lossless, lossless WebP is usually the better trade-off.', aZh: '网页场景通常不需要。无损 AVIF 在数学上无损，但文件常常比原 PNG 还大，编码也慢得多。只有每个像素都必须保留时才用。普通网页图形用 60-70 的有损 AVIF 观感一致、体积小得多。确实需要无损时，无损 WebP 通常是更好的选择。' },
+      { qEn: 'Can I batch convert PNG to AVIF?', qZh: '能批量把 PNG 转 AVIF 吗？', aEn: 'Yes with Pro: up to 500 PNGs per batch, processed in parallel. Download one ZIP with all AVIF files. Free users can batch-convert up to 20 PNGs per run to WebP, with transparency preserved.', aZh: 'Pro 可以：每批最多 500 张 PNG，并行处理，一个 ZIP 下载全部 AVIF。免费用户每轮最多把 20 张 PNG 批量转成 WebP，透明通道保留。' },
+      { qEn: 'Do browsers support transparent AVIF?', qZh: '浏览器支持透明 AVIF 吗？', aEn: 'Yes — Chrome 85+, Edge 85+, Firefox 93+ and Safari 16+ render transparent AVIF correctly. Older browsers and many desktop apps do not support AVIF at all, so provide a WebP or PNG fallback with <picture> when transparency matters.', aZh: '支持——Chrome 85+、Edge 85+、Firefox 93+、Safari 16+ 都能正确渲染透明 AVIF。旧浏览器和许多桌面软件完全不支持 AVIF，因此在透明很重要时请用 <picture> 提供 WebP/PNG 降级。' },
+      { qEn: 'Will AVIF open in Photoshop or Figma?', qZh: 'AVIF 能在 Photoshop 或 Figma 中打开吗？', aEn: 'Recent versions of Photoshop, Affinity Photo, GIMP and Figma can import AVIF, but older versions cannot. If you need to hand the file to a designer or editor on an older toolchain, convert to PNG or WebP instead — this page also supports WebP output.', aZh: '较新版本的 Photoshop、Affinity Photo、GIMP 和 Figma 可以导入 AVIF，但旧版本不行。如果你要把文件交给使用旧工具链的设计师或编辑，请改输出 PNG 或 WebP——本页同样支持 WebP 输出。' },
+    ],
+    detailedGuideEn: `PNG is the default format for logos, icons, screenshots and UI assets because it is lossless and supports transparency. The downside is size: a single 2000px logo PNG can be 300-800KB, and an icon set can add megabytes to a page. AVIF changes that calculation. Built on the AV1 codec, AVIF supports alpha transparency and typically produces files 40-70% smaller than PNG for graphics, and 50-80% smaller for photographic content.
+
+The conversion pipeline in CompressFast is entirely local. Your PNG is decoded in the browser, the alpha channel is preserved, and a WebAssembly AVIF encoder produces the output in a Web Worker. Nothing is uploaded, which matters for unreleased brand assets, client mockups and internal UI kits. You can verify this in DevTools: no network request carries the image data.
+
+Quality selection is the main decision. AVIF's quality scale is not the same as JPEG's. For clean logos and flat UI graphics, 60-70 is usually visually indistinguishable at normal viewing size. Detailed illustrations benefit from 70-80. Text-heavy screenshots are the hardest case: AVIF can introduce ringing around glyph edges at low quality, so zoom in before shipping UI assets. For large decorative backgrounds, 50-60 is often enough.
+
+Two caveats are worth knowing. First, AVIF is supported by Chrome 85+, Edge 85+, Firefox 93+ and Safari 16+, but not by older Android browsers or iOS 15 and below. For production, serve AVIF through a <picture> element with WebP or PNG fallbacks. Second, lossless AVIF is rarely useful for the web: it is often larger than the source PNG and slow to encode. If every pixel must be preserved, lossless WebP is usually the better trade-off.
+
+AVIF encoding is a Pro feature. Free users can still use this page to compress PNGs or convert them to WebP, which preserves transparency and works in 96%+ of browsers. Pro is a one-time $24.99 purchase that unlocks AVIF output, raises batch limits to 500 files and 50MB per file, and includes the other Pro tools. For a design system or icon library, the size savings can be substantial; for a handful of images, WebP may be all you need.`,
+    detailedGuideZh: `PNG 一直是 Logo、图标、截图和 UI 素材的默认格式，因为它无损且支持透明。代价是体积：一张 2000px 的 Logo PNG 可能有 300-800KB，一套图标就能让页面增加数 MB。AVIF 改变了这个算式。基于 AV1 编码的 AVIF 支持 alpha 透明，图形类内容通常比 PNG 小 40-70%，照片类内容小 50-80%。
+
+极速压图的转换流程完全在本地完成：PNG 在浏览器中解码，alpha 通道保留，WebAssembly AVIF 编码器在 Web Worker 中输出结果。全程不上传，这对未发布的品牌素材、客户稿和内部 UI 套件很重要。你可以在 DevTools 中验证：没有任何网络请求携带图片数据。
+
+画质选择是主要决策。AVIF 的画质刻度与 JPEG 不同。干净的 Logo 和扁平 UI 图形用 60-70，正常观看尺寸下通常看不出差异；细节丰富的插画用 70-80。文字密集的截图是最难的情况：低画质下 AVIF 可能在字形边缘产生振铃，交付 UI 素材前请放大检查。大尺寸装饰背景 50-60 往往就够。
+
+有两个注意点。第一，Chrome 85+、Edge 85+、Firefox 93+、Safari 16+ 支持 AVIF，但旧版安卓浏览器和 iOS 15 及以下不支持。生产环境请用 <picture> 提供 WebP/PNG 降级。第二，无损 AVIF 对网页通常不划算：文件常常比原 PNG 还大，编码也慢。如果每个像素都必须保留，无损 WebP 通常是更好的选择。
+
+AVIF 编码属于 Pro 功能。免费用户仍可在此页压缩 PNG 或转成 WebP——保留透明，96%+ 浏览器支持。Pro 是一次性 $24.99 买断，解锁 AVIF 输出，把批量上限提升到 500 张、单张 50MB，并包含其他 Pro 工具。对于设计系统或图标库，体积收益会很可观；如果只有少量图片，WebP 可能已经足够。`,
+    relatedTools: ['jpg-to-avif', 'png-to-webp', 'avif-to-png', 'convert-to-webp'],
+  },
+
+  'tiff-to-jpg': {
+    slug: 'tiff-to-jpg',
+    titleEn: 'Convert TIFF to JPG Online Free — No Upload | CompressFast',
+    titleZh: '在线TIFF转JPG — 免费本地转换 | 极速压图',
+    descriptionEn: 'Convert TIFF/TIF to JPG online for free. 100% browser-based — no upload. LZW, ZIP/Deflate and PackBits TIFFs supported. Cut scan and print files by 80-95% for email, web and social media.',
+    descriptionZh: '免费在线把 TIFF/TIF 转成 JPG，100% 浏览器本地处理，无需上传。支持 LZW、ZIP/Deflate、PackBits 等常见 TIFF，扫描件和印刷文件可减小 80-95%，方便邮件、网页和社交平台使用。',
+    keywords: ['tiff to jpg', 'convert tiff to jpg', 'tif to jpg', 'tiff to jpeg', 'convert tif to jpg online', 'tiff to jpg free', 'tiff to jpg converter', 'tiff转jpg', 'tif转jpg'],
+    heroTitleEn: 'Convert TIFF to JPG Online',
+    heroTitleZh: '在线 TIFF 转 JPG',
+    heroSubEn: 'Turn scans and print files into shareable JPGs — 80-95% smaller. No upload, batch support, free.',
+    heroSubZh: '把扫描件和印刷文件变成随处可开的 JPG，体积减小 80-95%。无需上传、支持批量、免费。',
+    targetFormat: 'jpeg',
+    defaultSettings: { quality: 88, outputFormat: 'jpeg', speed: 5, stripMetadata: true },
+    callout: {
+      en: 'Multi-page TIFFs: only the first page is converted. Scanned TIFFs are often 20-100MB — the free tier accepts 10MB per file, Pro accepts 50MB. To keep transparency or avoid JPEG artifacts, switch the output format to PNG before compressing.',
+      zh: '多页 TIFF 只转换第一页。扫描件常见 20-100MB——免费版单张上限 10MB，Pro 为 50MB。如需保留透明或避免 JPEG 压缩痕迹，请在压缩前把输出格式改为 PNG。',
+    },
+    benefits: [
+      { icon: '🌍', titleEn: 'Opens Everywhere', titleZh: '处处可打开', descEn: 'TIFF is rejected by most browsers, chat apps and social platforms. JPG opens on every phone, computer and website.', descZh: '大多数浏览器、聊天软件和社交平台都不认 TIFF。JPG 在所有手机、电脑和网站上都能打开。' },
+      { icon: '📉', titleEn: '80-95% Smaller', titleZh: '体积小 80-95%', descEn: 'A 40MB uncompressed scan often becomes a 2-4MB JPG at 88% quality — easy to email and upload.', descZh: '40MB 的未压缩扫描件在 88% 画质下常能变成 2-4MB 的 JPG——邮件和上传都轻松。' },
+      { icon: '🔒', titleEn: 'Private by Design', titleZh: '隐私优先', descEn: 'TIFF decoding and JPEG encoding run in your browser. Contracts, IDs and medical scans never leave your device.', descZh: 'TIFF 解码和 JPEG 编码都在浏览器内完成。合同、证件和医疗扫描件不会离开你的设备。' },
+    ],
+    howTo: [
+      { step: 1, titleEn: 'Upload TIFF Files', titleZh: '上传 TIFF 文件', descEn: 'Drag .tif/.tiff files into the upload area or click to browse. Multi-page files use the first page.', descZh: '把 .tif/.tiff 文件拖进上传区或点击选择。多页文件只取第一页。' },
+      { step: 2, titleEn: 'Choose JPG Output', titleZh: '选择 JPG 输出', descEn: 'JPEG is preselected at 88% quality — a good balance for scans and documents. Raise it for print detail.', descZh: '默认已选 JPEG、88% 画质——扫描件和文档的均衡设置。需要更多印刷细节可调高。' },
+      { step: 3, titleEn: 'Download JPG Files', titleZh: '下载 JPG 文件', descEn: 'Compare the before/after size, then download each JPG or the whole batch as a ZIP.', descZh: '对比前后体积，然后逐张下载或把整批打包成 ZIP。' },
+    ],
+    faqs: [
+      { qEn: 'What is a TIFF file?', qZh: 'TIFF 是什么文件？', aEn: 'TIFF (Tagged Image File Format) is a lossless image format used by scanners, print shops, medical imaging and professional photography. It preserves every pixel and supports layers of metadata, which makes files very large — often 10-100MB. Most browsers and social platforms cannot display it.', aZh: 'TIFF（标签图像文件格式）是扫描仪、印刷厂、医疗影像和专业摄影使用的无损格式。它保留每个像素并携带大量元数据，所以文件很大——常见 10-100MB。大多数浏览器和社交平台无法显示。' },
+      { qEn: 'Is TIFF to JPG conversion free?', qZh: 'TIFF 转 JPG 免费吗？', aEn: 'Yes — the converter is free, with no account, watermark or upload. Free users can process up to 20 files per batch, 10MB each. Pro raises this to 500 files and 50MB per file, which helps with large scans.', aZh: '免费——无需账号、无水印、不上传。免费用户每批最多 20 个文件、单张 10MB。Pro 提升到每批 500 个、单张 50MB，更适合大尺寸扫描件。' },
+      { qEn: 'Which TIFF variants are supported?', qZh: '支持哪些 TIFF 变体？', aEn: 'Common uncompressed, LZW, ZIP/Deflate and PackBits TIFFs are supported, including RGB, grayscale and CMYK color modes. Output is an 8-bit sRGB JPEG. Unusual or proprietary TIFF variants may fail — you will get a clear error instead of a broken file.', aZh: '支持常见的未压缩、LZW、ZIP/Deflate 和 PackBits TIFF，包括 RGB、灰度和 CMYK 色彩模式。输出为 8 位 sRGB JPEG。少见或私有的 TIFF 变体可能解析失败——会给出明确错误，而不是生成损坏文件。' },
+      { qEn: 'What happens to multi-page TIFFs?', qZh: '多页 TIFF 会怎样？', aEn: 'Only the first page is converted. This tool is designed for single-image scans and photos. For multi-page documents (faxes, scanned contracts), convert each page separately or use a desktop tool that exports pages as individual images.', aZh: '只转换第一页。本工具面向单图扫描件和照片。多页文档（传真、扫描合同）请把每页拆开分别转换，或使用能逐页导出的桌面软件。' },
+      { qEn: 'Does TIFF to JPG lose quality?', qZh: 'TIFF 转 JPG 会损失画质吗？', aEn: 'JPEG is lossy, so some data is discarded. At 88-90% quality the difference is usually invisible for scans and documents while the file becomes 80-95% smaller. For archival masters or further editing, keep the TIFF and use JPG only as a sharing copy.', aZh: 'JPEG 是有损格式，会丢弃部分数据。88-90% 画质下，扫描件和文档通常看不出差异，体积却能小 80-95%。存档母版或需要继续编辑时请保留 TIFF，JPG 只作为分享副本。' },
+      { qEn: 'Can I keep transparency when converting TIFF?', qZh: '转 TIFF 时能保留透明吗？', aEn: 'JPEG does not support transparency — transparent areas become white. If your TIFF has an alpha channel and you need to keep it, switch the output format to PNG before compressing. PNG output is also lossless, which is better for line art and logos.', aZh: 'JPEG 不支持透明——透明区域会变成白色。如果 TIFF 带 alpha 通道且需要保留，请在压缩前把输出格式改为 PNG。PNG 还是无损的，更适合线稿和 Logo。' },
+      { qEn: 'Why is my TIFF larger than the 10MB limit?', qZh: '为什么我的 TIFF 超过 10MB 限制？', aEn: 'Scanned TIFFs are frequently 20-100MB because they store every pixel uncompressed or lightly compressed. The free tier accepts 10MB per file; Pro accepts 50MB. You can also crop or downscale the scan in a desktop tool first, then convert the smaller file here.', aZh: '扫描 TIFF 常见 20-100MB，因为它们几乎不压缩地存储每个像素。免费版单张上限 10MB，Pro 为 50MB。也可以先在桌面软件里裁剪或缩小扫描件，再把小文件拿到这里转换。' },
+      { qEn: 'Is CMYK TIFF supported?', qZh: '支持 CMYK 的 TIFF 吗？', aEn: 'Yes — common CMYK TIFFs are converted to RGB for JPEG output. Colors are mapped to sRGB, so a print-ready CMYK file may look slightly different on screen. For contract-proof color matching, keep a CMYK master and use the JPG only for previews and sharing.', aZh: '支持——常见 CMYK TIFF 会转成 RGB 再输出 JPEG。颜色映射到 sRGB，因此印刷用的 CMYK 文件在屏幕上可能略有差异。需要严格对色时请保留 CMYK 母版，JPG 只用于预览和分享。' },
+    ],
+    detailedGuideEn: `TIFF is the format of scanners, print shops, medical imaging and professional photography. It is lossless, preserves every pixel, and carries rich metadata — which is exactly why files are enormous. A single A4 page scanned at 600 DPI can be 30-80MB. That is fine for archival work and terrible for email, chat apps, websites and social media, most of which cannot even display TIFF.
+
+Converting TIFF to JPG solves the sharing problem. At 88-90% quality, a scanned document or photo typically shrinks by 80-95% while remaining visually indistinguishable at normal viewing size. A 40MB scan becomes a 2-4MB JPG that sends instantly and opens on any phone.
+
+CompressFast does this conversion entirely in your browser. The TIFF is decoded locally with a WebAssembly TIFF decoder that handles the common variants — uncompressed, LZW, ZIP/Deflate and PackBits — across RGB, grayscale and CMYK color modes. The pixels are then encoded as JPEG at the quality you choose, and EXIF/GPS metadata is stripped by default. Contracts, ID documents and medical scans never leave your device; you can disconnect from the internet after the page loads and the conversion still works.
+
+A few limits are worth planning around. Multi-page TIFFs are common for faxes and scanned contracts; this tool converts the first page only, so split multi-page files first. Scanned TIFFs often exceed the free 10MB per-file limit; Pro raises it to 50MB, or you can downscale the scan in a desktop tool before converting. And JPEG has no transparency: if your TIFF has an alpha channel, switch the output format to PNG to keep it.
+
+For workflows, treat the JPG as a sharing copy and keep the original TIFF as the master. Each JPEG re-encode adds generation loss, so avoid repeatedly converting and re-saving. If the JPG is still too large for an upload form, run it through the compressor again at a lower quality or resize it — the target-size pages (for example compress to 200KB) can hit a specific limit automatically.`,
+    detailedGuideZh: `TIFF 是扫描仪、印刷厂、医疗影像和专业摄影的格式。它无损、保留每个像素、携带丰富元数据——这也正是文件巨大的原因。一张 600 DPI 的 A4 扫描件可能 30-80MB。用于存档很合适，用于邮件、聊天软件、网站和社交媒体则很糟糕，而且大多数平台根本无法显示 TIFF。
+
+把 TIFF 转成 JPG 解决的是分享问题。88-90% 画质下，扫描文档或照片通常缩小 80-95%，正常观看尺寸下几乎看不出差异。40MB 的扫描件变成 2-4MB 的 JPG，发送即时，任何手机都能打开。
+
+极速压图完全在浏览器里完成转换。TIFF 由本地 WebAssembly 解码器解析，支持常见变体——未压缩、LZW、ZIP/Deflate、PackBits——以及 RGB、灰度、CMYK 色彩模式。像素再按你选择的画质编码成 JPEG，默认清除 EXIF/GPS 元数据。合同、证件和医疗扫描件不会离开你的设备；页面加载后断网也能继续转换。
+
+有几个限制需要提前规划。多页 TIFF 在传真和扫描合同中很常见；本工具只转换第一页，请先拆分多页文件。扫描 TIFF 经常超过免费版单张 10MB 的限制；Pro 提升到 50MB，也可以先在桌面软件里缩小扫描件再转换。另外 JPEG 不支持透明：如果 TIFF 带 alpha 通道，请把输出格式改为 PNG。
+
+工作流上，把 JPG 当作分享副本，原始 TIFF 保留为母版。每次 JPEG 重新编码都会累积世代损失，避免反复转换和另存。如果 JPG 对上传表单仍然太大，可以再压一次更低画质，或调整尺寸——目标大小页面（例如压缩到 200KB）能自动逼近指定上限。`,
+    relatedTools: ['compress-jpeg', 'png-to-jpg', 'resize-image', 'convert-to-webp'],
   },
 
   // 目标大小落地页（hidden，不在首页网格重复占位）

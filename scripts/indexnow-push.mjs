@@ -21,6 +21,10 @@ const PATHS = [
   '/zh/tools/split-image', '/en/tools/split-image',
   // 2026-11-27 新增：证件照尺寸大全指南
   '/zh/guides/id-photo-sizes', '/en/guides/id-photo-sizes',
+  // 2026-11-29 新增：JPG→AVIF / PNG→AVIF / TIFF→JPG 转换页
+  '/zh/tools/jpg-to-avif', '/en/tools/jpg-to-avif',
+  '/zh/tools/png-to-avif', '/en/tools/png-to-avif',
+  '/zh/tools/tiff-to-jpg', '/en/tools/tiff-to-jpg',
 ]
 
 const dry = process.env.INDEXNOW_DRY === '1'

@@ -61,6 +61,11 @@ interface WRes {
 }
 
 async function decodeImage(buffer: ArrayBuffer, mime?: string): Promise<ImageData> {
+  // 浏览器不能通过 createImageBitmap 解码 TIFF：用懒加载的 UTIF.js 解码
+  if (mime === 'image/tiff' || mime === 'image/tif') {
+    const { decodeTIFFToImageData } = await import('./tiff')
+    return decodeTIFFToImageData(buffer)
+  }
   // 必须带上 MIME：SVG 等格式靠 Blob type 才能被 createImageBitmap 正确识别
   const blob = mime ? new Blob([buffer], { type: mime }) : new Blob([buffer])
   const bitmap = await createImageBitmap(blob)
@@ -694,6 +699,8 @@ self.onmessage = async (e: MessageEvent<WMsg>) => {
     // canvas 不能编码 GIF（浏览器会退回 PNG）。旧逻辑把 PNG 字节标成 image/gif，
     // 下载出来是「改了扩展名的 PNG」。这里统一改成 PNG，文件名就正确了。
     if (outMime === 'image/gif') outMime = 'image/png'
+    // 浏览器也无法重新编码 TIFF：原格式模式下用 PNG 输出，避免 PNG 字节被标成 .tiff
+    if (fileType === 'image/tiff' && (!outputFormat || outputFormat === 'original')) outMime = 'image/png'
 
     const targetBytes = targetKB ? targetKB * 1024 : 0
     const shouldStrip = stripMetadata !== false // 默认 true
