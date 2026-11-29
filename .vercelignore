@@ -1,6 +1,11 @@
 # Vercel 部署排除 — Vercel 会自动 npm install
 node_modules
 .git
+# 本地构建备份/失败产物（含 >100MB webpack cache，会触发 Vercel 单文件限制）
+.next-*
+.next-bak-*
+.next-run-*
+.next-broken-*
 .env*
 .env.local
 .env.production
