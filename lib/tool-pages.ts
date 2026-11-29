@@ -4,6 +4,7 @@
  */
 import { TARGET_SIZE_TOOLS } from './target-size-pages'
 import { UTILITY_TOOLS } from './utility-pages'
+import { SELLER_PAGES } from './seller-pages'
 import { ID_PHOTO_TOOL } from './id-photo-page'
 import { SPLIT_IMAGE_TOOL } from './split-image-page'
 
@@ -31,6 +32,10 @@ export interface ToolPageData {
     stripMetadata?: boolean
     /** 预设目标大小（KB），> 0 时进入目标大小模式 */
     targetKB?: number
+    /** 电商主图：'pad' = 固定画布 + 白底补边 */
+    fitMode?: 'contain' | 'pad'
+    padColor?: string
+    productFill?: number
   }
   benefits: { icon: string; titleEn: string; titleZh: string; descEn: string; descZh: string }[]
   howTo: { step: number; titleEn: string; titleZh: string; descEn: string; descZh: string }[]
@@ -2111,6 +2116,9 @@ For workflows, treat the JPG as a sharing copy and keep the original TIFF as the
 
   // 轻量本地工具：模糊/马赛克、PNG→ICO、图片→Base64
   ...UTILITY_TOOLS,
+
+  // 卖家向：平台主图规格（亚马逊等）
+  ...SELLER_PAGES,
 
   // 证件照：轻量人像分割 + 换底色 + 标准尺寸
   'id-photo': ID_PHOTO_TOOL,
