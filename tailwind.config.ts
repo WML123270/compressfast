@@ -218,6 +218,7 @@ const config: Config = {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'glow-pulse': 'glowPulse 2s ease-in-out infinite',
         'float': 'float 3s ease-in-out infinite',
+        'orbit': 'orbit 28s linear infinite',
         'shimmer': 'shimmer 2s infinite',
       },
       keyframes: {
@@ -236,6 +237,10 @@ const config: Config = {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-6px)' },
+        },
+        orbit: {
+          from: { transform: 'rotate(0deg)' },
+          to: { transform: 'rotate(360deg)' },
         },
         shimmer: {
           '0%': { backgroundPosition: '-200% 0' },
