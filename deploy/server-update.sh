@@ -15,6 +15,11 @@ APP_DIR="/home/admin/png-compressor"
 PORT=3000
 BACKUP_DIR="/home/admin/backups"
 
+# ⚠️ 线上实际由 systemd 的 pm2-admin.service（admin 用户）托管。
+# 用 root 跑 pm2 会另起一个守护进程抢 3000 端口，导致新旧两个版本互相踢、
+# 静态资源 404。所以这里统一通过 admin 的 pm2 操作。
+PM2="sudo -u admin pm2"
+
 # ─── 参数检查 ────────────────────────
 PACKAGE_FILE="${1:-}"
 if [ -z "$PACKAGE_FILE" ]; then
@@ -87,8 +92,8 @@ echo ""
 echo ">>> [3/6] 更新文件..."
 
 # 停掉所有相关服务（包括旧名称 compressfast）再替换（避免文件锁定和端口冲突）
-pm2 stop png-compressor 2>/dev/null || true
-pm2 stop compressfast 2>/dev/null || true
+$PM2 stop png-compressor 2>/dev/null || true
+$PM2 stop compressfast 2>/dev/null || true
 # 确保端口释放
 fuser -k 3000/tcp 2>/dev/null || true
 sleep 1
@@ -107,6 +112,9 @@ mv "$TMP_EXTRACT/public" "$APP_DIR/"
 
 # 更新部署脚本本身
 [ -f "$TMP_EXTRACT/deploy/server-update.sh" ] && cp "$TMP_EXTRACT/deploy/server-update.sh" "$APP_DIR/deploy/"
+
+# 文件以 root 身份 mv 进来，统一交还给 admin，避免 admin 的 next 读不到文件
+chown -R admin:admin "$APP_DIR/.next" "$APP_DIR/public" "$APP_DIR/deploy" 2>/dev/null || true
 
 rm -rf "$TMP_EXTRACT"
 
@@ -130,15 +138,15 @@ cd "$APP_DIR"
 export NODE_ENV=production
 
 # 清理旧进程名，避免端口冲突
-pm2 delete compressfast 2>/dev/null || true
+$PM2 delete compressfast 2>/dev/null || true
 
-if pm2 list 2>/dev/null | grep -q png-compressor; then
-  pm2 start png-compressor 2>/dev/null || pm2 restart png-compressor
+if $PM2 list 2>/dev/null | grep -q png-compressor; then
+  $PM2 restart png-compressor
 else
-  pm2 start npx --name png-compressor -- next start -p $PORT
+  $PM2 start "$APP_DIR/node_modules/next/dist/bin/next" --name png-compressor -- start -p $PORT
 fi
 
-pm2 save
+$PM2 save
 
 echo "✅ 服务已启动"
 
@@ -163,14 +171,14 @@ if [ "$HTTP_CODE" != "200" ] && [ "$HTTP_CODE" != "304" ]; then
   if [ -f "$BACKUP_DIR/$BACKUP_NAME" ]; then
     echo ""
     echo ">>> 自动回滚到上一版本..."
-    pm2 stop png-compressor
+    $PM2 stop png-compressor
 
     cd "$APP_DIR"
     rm -rf .next public
     tar xzf "$BACKUP_DIR/$BACKUP_NAME"
     npm install --omit=dev --registry=https://registry.npmmirror.com
 
-    pm2 start png-compressor 2>/dev/null || pm2 restart png-compressor
+    $PM2 restart png-compressor 2>/dev/null || $PM2 start png-compressor
 
     sleep 3
     ROLLBACK_CODE=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:$PORT" 2>/dev/null || echo "000")
@@ -178,7 +186,7 @@ if [ "$HTTP_CODE" != "200" ] && [ "$HTTP_CODE" != "304" ]; then
       echo "✅ 回滚成功 (HTTP $ROLLBACK_CODE)"
     else
       echo "❌ 回滚失败！请手动检查"
-      pm2 logs png-compressor --lines 30 --nostream
+      sudo -u admin pm2 logs png-compressor --lines 30 --nostream
     fi
   fi
 else
@@ -193,14 +201,14 @@ echo ""
 echo "========================================"
 echo "  部署状态"
 echo "========================================"
-pm2 status
+$PM2 status
 echo ""
 free -h | head -2
 echo ""
 echo "PM2 常用命令:"
-echo "  pm2 logs png-compressor   查看日志"
-echo "  pm2 monit                 实时监控"
-echo "  pm2 restart png-compressor 重启"
+echo "  sudo -u admin pm2 logs png-compressor   查看日志"
+echo "  sudo -u admin pm2 monit                 实时监控"
+echo "  sudo -u admin pm2 restart png-compressor 重启"
 echo ""
 echo "备份目录: $BACKUP_DIR/"
 ls -lh "$BACKUP_DIR/" 2>/dev/null || echo "  (无备份)"
