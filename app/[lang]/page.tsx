@@ -9,7 +9,7 @@ import { QuotaBanner } from '@/components/compressor/QuotaBanner'
 import { formatFileSize } from '@/lib/compression/utils'
 import { getExtensionFromType } from '@/lib/utils'
 import Link from 'next/link'
-import { Shield, Zap, Image, Crown, Camera, ArrowRight, Cpu, Lock, Sparkles, BookOpen } from 'lucide-react'
+import { Shield, Zap, Image, Crown, ArrowRight, Cpu, Lock, Sparkles, BookOpen } from 'lucide-react'
 import { useT } from '@/lib/i18n/context'
 import { useIsCn } from '@/lib/use-is-cn'
 import { useToast } from '@/components/ui/Toast'
@@ -19,7 +19,6 @@ import { PopularTools } from '@/components/layout/PopularTools'
 import { AnimatedBackground } from '@/components/layout/AnimatedBackground'
 import { HeroBento } from '@/components/layout/HeroBento'
 import { trackPro } from '@/lib/pro-funnel'
-import { ProductWindow } from '@/components/compressor/ProductWindow'
 import { TOOLS } from '@/lib/tool-pages'
 import { TOOL_SHORT } from '@/lib/tool-icons'
 import { toolGlyph } from '@/lib/tool-glyphs'
@@ -219,23 +218,19 @@ export default function HomePage() {
         <AnimatedBackground />
 
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <ProductWindow locale={locale}>
-            <div className="rounded-2xl border border-dashed border-brand-200/90 bg-gradient-to-b from-brand-50/40 via-white to-sky-50/40 px-5 py-9 text-center">
-              <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-brand-100 bg-white shadow-sm">
-                <Camera className="h-5 w-5 text-brand-400" />
-              </span>
-              <p className="mb-1 text-[15px] font-bold text-neutral-800">{t('dropzone.drag')}</p>
-              <p className="text-[13px] text-neutral-500">
-                {t('dropzone.hint', { maxFiles: getLimits(false).maxFiles, maxSize: formatFileSize(getLimits(false).maxSizePerFile) })}
-              </p>
-              <div className="mt-4 flex items-center justify-center gap-3">
-                <span className="btn-primary px-5 py-2.5 text-sm">
-                  <Camera className="h-4 w-4" />
-                  <span>{t('dropzone.camera')}</span>
-                </span>
-              </div>
+          {/* 无文件时首屏就是唯一上传入口，这里只留示例图占位 */}
+          <div className="min-w-0 space-y-2">
+            <div className="flex items-center gap-3">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent to-neutral-200" />
+              <p className="whitespace-nowrap text-[11.5px] font-semibold text-neutral-400">{t('dropzone.samples.label')}</p>
+              <div className="h-px flex-1 bg-gradient-to-l from-transparent to-neutral-200" />
             </div>
-          </ProductWindow>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {[0, 1, 2, 3].map(i => (
+                <div key={i} className="h-[58px] rounded-xl border border-neutral-200/70 bg-white" />
+              ))}
+            </div>
+          </div>
 
           <aside className="space-y-3">
             <ProCard locale={locale} isCn={isCn} isPro={false} />
@@ -302,7 +297,7 @@ export default function HomePage() {
       {/* 工具台 —— 左：压缩区，右：Pro / 隐私 / 配额 */}
       <section className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-3">
-          <DropZone />
+          <DropZone hideDropBox={!hasFiles} />
 
           {hasFiles && (
             <>

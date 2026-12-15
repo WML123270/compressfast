@@ -25,7 +25,7 @@ const ACCEPT = {
   'image/tiff': ['.tif', '.tiff'],
 }
 
-export function DropZone() {
+export function DropZone({ hideDropBox = false }: { hideDropBox?: boolean }) {
   const { t, locale } = useT()
   const { files, addFiles, isCompressing, isPro } = useCompressionStore()
   const limits = getLimits(isPro)
@@ -138,7 +138,8 @@ export function DropZone() {
 
   return (
     <div className="space-y-3">
-      {/* 产品窗口（标题栏 + 拖拽区） */}
+      {/* 产品窗口（标题栏 + 拖拽区）。首页无文件时由首屏充当唯一上传入口，这里不重复出现 */}
+      {!hideDropBox && (
       <ProductWindow locale={locale}>
         <div
           {...getRootProps()}
@@ -201,6 +202,7 @@ export function DropZone() {
           )}
         </div>
       </ProductWindow>
+      )}
 
       {/* Sample images — only show when no files loaded */}
       {files.length === 0 && (

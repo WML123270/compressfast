@@ -77,3 +77,7 @@ test-results/all-tools-smoke/
 test-results/new-tools/
 test-results/dev-utils.log
 test-results/start-utils.log
+
+# 打包中间目录
+/deploy-tmp/
+/deploy-package-*.tar.gz
