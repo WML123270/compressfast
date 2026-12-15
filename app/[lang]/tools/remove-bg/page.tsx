@@ -89,7 +89,7 @@ export default function RemoveBgPage({ params }: Props) {
         <div className="space-y-3">
           {howTo.map((step) => (
             <div key={step.s} className="flex gap-4 p-4 rounded-xl bg-white border border-gray-200">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-sm text-white flex-shrink-0">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-brand-600 to-sky-500 flex items-center justify-center font-bold text-sm text-white flex-shrink-0">
                 {step.s}
               </div>
               <div>

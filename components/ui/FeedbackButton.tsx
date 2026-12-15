@@ -64,7 +64,7 @@ export function FeedbackButton({ locale }: { locale?: string }) {
           </div>
           <button
             onClick={() => setOpen(true)}
-            className="flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 transition-all group"
+            className="flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-brand-600 to-sky-500 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 transition-all group"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
@@ -141,7 +141,7 @@ export function FeedbackButton({ locale }: { locale?: string }) {
                 <button
                   onClick={handleSubmit}
                   disabled={submitting}
-                  className="w-full mt-4 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-xl font-medium text-sm hover:from-cyan-400 hover:to-blue-400 disabled:opacity-50 transition-all"
+                  className="w-full mt-4 py-2.5 bg-gradient-to-r from-brand-600 to-sky-500 text-white rounded-xl font-medium text-sm hover:from-cyan-400 hover:to-blue-400 disabled:opacity-50 transition-all"
                 >
                   {submitting ? (isZh ? '提交中...' : 'Submitting...') : (isZh ? '提交反馈' : 'Submit Feedback')}
                 </button>

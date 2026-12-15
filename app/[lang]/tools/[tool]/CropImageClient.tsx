@@ -655,7 +655,7 @@ export default function CropImageClient() {
               e.target.value = ''
             }}
           />
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-lg shadow-blue-500/20">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-sky-500 text-white shadow-lg shadow-blue-500/20">
             {loading ? <Loader2 className="h-6 w-6 animate-spin" /> : <Crop className="h-6 w-6" />}
           </div>
           <p className="text-base font-semibold text-neutral-900">
@@ -822,7 +822,7 @@ export default function CropImageClient() {
               type="button"
               onClick={handleDownload}
               disabled={downloading || crop.w < 1 || crop.h < 1}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all hover:from-cyan-400 hover:to-blue-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all hover:from-cyan-400 hover:to-blue-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {downloading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Shield, Zap, Image, MousePointerClick, Download, Crown, ArrowRight, ArrowLeft } from 'lucide-react'
+import { Shield, Zap, Image, MousePointerClick, Download, Crown, ArrowRight, ArrowLeft, Sparkles, Home, GraduationCap, Lightbulb, Mail } from 'lucide-react'
 import { formatFileSize } from '@/lib/compression/utils'
 import { useT } from '@/lib/i18n/context'
 import { useIsCn } from '@/lib/use-is-cn'
@@ -62,15 +62,13 @@ export default function FeaturesPage() {
 
   if (!mounted) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-6 sm:py-10 space-y-5">
-        <div className="flex items-center gap-3 mb-2">
-          <Link href={`/${locale}`} className="inline-flex items-center gap-1.5 text-neutral-600 hover:text-blue-600 transition-colors text-sm">
-            <ArrowLeft className="w-4 h-4" /> {isZh ? '← 返回工具' : '← Back to Tool'}
-          </Link>
-        </div>
-        <section className="text-center space-y-3 pb-2">
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-neutral-900">{t('landing.featuresTitle')}</h1>
-          <p className="text-sm text-neutral-700">{t('hero.subtitle')}</p>
+      <div className="mx-auto max-w-[1000px] px-4 py-6 sm:py-10">
+        <Link href={`/${locale}`} className="mb-6 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-neutral-500 transition-colors hover:text-brand-600">
+          <ArrowLeft className="h-3.5 w-3.5" /> {isZh ? '返回工具' : 'Back to Tool'}
+        </Link>
+        <section className="mb-8">
+          <h1 className="text-[26px] font-extrabold tracking-tight text-neutral-900 sm:text-[38px]">{t('landing.featuresTitle')}</h1>
+          <p className="mt-2.5 text-[14px] text-neutral-600">{t('hero.subtitle')}</p>
         </section>
         <LandingContent compressCount={compressCount} totalBytesSaved={totalBytesSaved} trustBadges={trustBadges} features={features} steps={steps} faqs={faqs} locale={locale} t={t} />
       </div>
@@ -78,43 +76,40 @@ export default function FeaturesPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-6 sm:py-10 space-y-5">
+    <div className="mx-auto max-w-[1000px] px-4 py-6 sm:py-10">
       {/* Back to tool */}
-      <Link href={`/${locale}`} className="inline-flex items-center gap-1.5 text-neutral-600 hover:text-blue-600 transition-colors text-sm">
-        <ArrowLeft className="w-4 h-4" /> {isZh ? '← 返回工具' : '← Back to Tool'}
+      <Link href={`/${locale}`} className="mb-6 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-neutral-500 transition-colors hover:text-brand-600">
+        <ArrowLeft className="h-3.5 w-3.5" /> {isZh ? '返回工具' : 'Back to Tool'}
       </Link>
 
       {/* Hero */}
-      <section className="text-center space-y-3 sm:space-y-4 pb-2 pt-2">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-medium mb-1 sm:mb-2">
-          <Shield className="w-3 h-3" /> {t('hero.badge')}
-        </div>
-        <h1 className="text-2xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-2xl mx-auto px-2">
-          <span className="text-neutral-900">{t('hero.title')}</span>{' '}
+      <section className="mb-10">
+        <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[11.5px] font-bold text-brand-700">
+          <Shield className="h-3.5 w-3.5" /> {t('hero.badge')}
+        </span>
+        <h1 className="max-w-2xl text-[28px] font-extrabold leading-[1.12] tracking-tight text-neutral-900 sm:text-[46px]">
+          <span>{t('hero.title')}</span>{' '}
           <span className="text-gradient">{t('hero.highlight')}</span>
         </h1>
-        <p className="text-sm sm:text-lg max-w-lg mx-auto text-neutral-700">
+        <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-neutral-600 sm:text-[16px]">
           {t('hero.subtitle')}
         </p>
 
         {/* CTA to tool */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
-          <Link
-            href={`/${locale}`}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all hover:scale-105"
-          >
-            {t('cta.start')} <ArrowRight className="w-4 h-4" />
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <Link href={`/${locale}`} className="btn-primary px-6 py-3 text-[14px]">
+            {t('cta.start')} <ArrowRight className="h-4 w-4" />
           </Link>
           {!isCn && (
             <Link
               href={`/${locale}/pro`}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 hover:bg-amber-100 hover:border-amber-300 font-semibold text-sm transition-all"
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-4 py-2.5 text-[13.5px] font-bold text-amber-700 transition-colors hover:border-amber-300 hover:bg-amber-100"
             >
-              <Crown className="w-4 h-4" /> {t('cta.pro')}
+              <Crown className="h-4 w-4" /> {t('cta.pro')}
             </Link>
           )}
         </div>
-        <p className="text-xs text-neutral-600 mt-2">{t('cta.subtitle')}</p>
+        <p className="mt-3 text-[12px] text-neutral-400">{t('cta.subtitle')}</p>
       </section>
 
       <LandingContent compressCount={compressCount} totalBytesSaved={totalBytesSaved} trustBadges={trustBadges} features={features} steps={steps} faqs={faqs} locale={locale} t={t} />
@@ -133,118 +128,116 @@ function LandingContent({ compressCount, totalBytesSaved, trustBadges, features,
   const isZh = locale === 'zh'
 
   return (
-    <div className="max-w-4xl mx-auto pt-4 pb-4 space-y-6">
-      {/* Stats */}
+    <div className="space-y-12">
+      {/* Trust Badges + Stats */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {trustBadges.map(({ icon: Icon, label }) => (
+          <div key={label} className="flex items-center gap-3 rounded-2xl border border-neutral-200/70 bg-white p-4">
+            <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+              <Icon className="h-4.5 w-4.5" />
+            </span>
+            <span className="text-[12.5px] font-semibold text-neutral-700">{label}</span>
+          </div>
+        ))}
+      </div>
+
       {compressCount > 0 && (
-        <div className="flex items-center justify-center gap-10 py-4">
-          <div className="text-center">
-            <div className="text-2xl font-bold text-neutral-900 tabular-nums">{compressCount.toLocaleString()}</div>
-            <div className="text-xs text-neutral-600 mt-0.5">{isZh ? '已压缩' : 'Compressed'}</div>
+        <div className="grid grid-cols-2 gap-3 sm:max-w-md">
+          <div className="rounded-2xl border border-neutral-200/70 bg-white px-4 py-3.5">
+            <div className="tabular text-xl font-extrabold text-neutral-900">{compressCount.toLocaleString()}</div>
+            <div className="mt-0.5 text-[11.5px] text-neutral-500">{isZh ? '已压缩' : 'Compressed'}</div>
           </div>
           {totalBytesSaved > 0 && (
-            <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600 tabular-nums">{formatFileSize(totalBytesSaved)}</div>
-              <div className="text-xs text-neutral-600 mt-0.5">{isZh ? '已节省' : 'Saved'}</div>
+            <div className="rounded-2xl border border-neutral-200/70 bg-white px-4 py-3.5">
+              <div className="tabular text-xl font-extrabold text-brand-600">{formatFileSize(totalBytesSaved)}</div>
+              <div className="mt-0.5 text-[11.5px] text-neutral-500">{isZh ? '已节省' : 'Saved'}</div>
             </div>
           )}
         </div>
       )}
 
-      {/* Trust Badges */}
-      <div className="grid grid-cols-3 divide-x divide-gray-200">
-        {trustBadges.map(({ icon: Icon, label }) => (
-          <div key={label} className="flex flex-col items-center gap-1.5 py-3">
-            <Icon className="w-5 h-5 text-blue-600" />
-            <span className="text-xs font-medium text-neutral-800">{label}</span>
-          </div>
-        ))}
-      </div>
-
       {/* Feature Highlights — 4 cards */}
-      <div className="border-t border-gray-200 pt-6">
-        <h2 className="text-lg font-bold text-neutral-900 mb-5 text-center">{t('landing.featuresTitle')}</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <section>
+        <p className="eyebrow mb-2 flex items-center gap-1.5"><Sparkles className="h-3 w-3" />{isZh ? '功能' : 'Features'}</p>
+        <h2 className="section-title mb-5">{t('landing.featuresTitle')}</h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {features.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="flex gap-4 p-5 rounded-xl bg-white border border-gray-200 hover:border-blue-200 hover:shadow-sm transition-all group">
-              <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-100 transition-colors">
-                <Icon className="w-5 h-5 text-blue-600" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-sm text-neutral-900 mb-1">{title}</h3>
-                <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">{desc}</p>
+            <div key={title} className="group flex gap-4 rounded-2xl border border-neutral-200/70 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md">
+              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-colors group-hover:bg-brand-100">
+                <Icon className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <h3 className="mb-1 text-[13.5px] font-bold text-neutral-900">{title}</h3>
+                <p className="text-[12.5px] leading-relaxed text-neutral-500">{desc}</p>
               </div>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* How it works — 3 steps */}
-      <div className="border-t border-gray-200 pt-6">
-        <h2 className="text-lg font-bold text-neutral-900 mb-5 text-center">{t('steps.heading')}</h2>
-        <div className="grid grid-cols-3 gap-4">
+      <section>
+        <p className="eyebrow mb-2">{isZh ? '流程' : 'How it works'}</p>
+        <h2 className="section-title mb-5">{t('steps.heading')}</h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {steps.map(({ icon: Icon, title, desc }, idx) => (
-            <div key={idx} className="text-center">
-              <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center">
-                <Icon className="w-6 h-6 text-blue-600" />
-              </div>
-              <div className="font-semibold text-sm text-neutral-900 mb-1">{title}</div>
-              <p className="text-xs text-neutral-700">{desc}</p>
+            <div key={idx} className="relative rounded-2xl border border-neutral-200/70 bg-white p-5">
+              <span className="absolute right-4 top-4 text-[28px] font-extrabold leading-none text-neutral-100">0{idx + 1}</span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-sky-500 text-white shadow-[0_8px_18px_-10px_rgba(124,92,255,0.9)]">
+                <Icon className="h-5 w-5" />
+              </span>
+              <div className="mt-3 text-[13.5px] font-bold text-neutral-900">{title}</div>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-neutral-500">{desc}</p>
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Before/After Demo */}
-      <div className="border-t border-gray-200 pt-6">
-        <h2 className="text-base font-semibold text-neutral-900 mb-2 text-center">
-          {isZh ? '看得出来区别吗？' : 'Can you tell the difference?'}
-        </h2>
-        <p className="text-sm text-neutral-700 text-center mb-5">
-          {isZh ? '左边是原始图片，右边是压缩后的图片——肉眼几乎看不出差异' : 'Original vs compressed — barely any visual difference'}
-        </p>
-        <div>
-          <img src="/demo-photo.png" alt={isZh ? '压缩前后对比' : 'Before/after comparison'} className="w-full rounded-lg" />
-        </div>
-      </div>
+      </section>
 
       {/* FAQ — 2×2 grid */}
-      <div className="border-t border-gray-200 pt-5">
-        <h2 className="text-base font-semibold text-neutral-900 mb-5 text-center">{t('seo.faq')}</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+      <section>
+        <p className="eyebrow mb-2">{isZh ? '答疑' : 'FAQ'}</p>
+        <h2 className="section-title mb-5">{t('seo.faq')}</h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
           {faqs.map(({ q, a }, idx) => (
-            <div key={idx} className="text-center p-4 rounded-xl bg-white border border-gray-200">
-              <div className="text-sm font-medium text-neutral-800 mb-2">{q}</div>
-              <p className="text-sm text-neutral-700 leading-relaxed">{a}</p>
+            <div key={idx} className="rounded-2xl border border-neutral-200/70 bg-white p-5">
+              <div className="mb-2 text-[13.5px] font-bold text-neutral-900">{q}</div>
+              <p className="text-[12.5px] leading-relaxed text-neutral-500">{a}</p>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* Bottom CTA */}
-      <div className="text-center py-6 border-t border-gray-200">
-        <Link
-          href={`/${locale}`}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all hover:scale-105"
-        >
-          {t('cta.start')} <ArrowRight className="w-4 h-4" />
+      <section className="rounded-3xl border border-neutral-200/70 bg-gradient-to-br from-brand-50 via-white to-sky-50 p-8 text-center">
+        <h2 className="text-[20px] font-extrabold tracking-tight text-neutral-900 sm:text-[24px]">
+          {isZh ? '现在就把图片压小' : 'Shrink your images now'}
+        </h2>
+        <p className="mt-1.5 text-[13px] text-neutral-500">
+          {isZh ? '不用注册、不用上传，拖进去就行。' : 'No signup, no upload — just drop it in.'}
+        </p>
+        <Link href={`/${locale}`} className="btn-primary mt-5 px-6 py-3 text-[14px]">
+          {t('cta.start')} <ArrowRight className="h-4 w-4" />
         </Link>
-        <p className="text-xs text-neutral-600 mt-2">{t('cta.subtitle')}</p>
-      </div>
+        <p className="mt-3 text-[12px] text-neutral-400">{t('cta.subtitle')}</p>
+      </section>
 
       {/* Bottom links */}
-      <div className="flex flex-wrap items-center justify-center gap-3 pt-5 pb-6">
-        <Link href={`/${locale}`} className="px-5 py-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:bg-blue-50 text-neutral-800 hover:text-blue-600 transition-all text-base font-medium shadow-sm">
-          {isZh ? '🏠 返回首页' : '🏠 Home'}
-        </Link>
-        <Link href={`/${locale}/help`} className="px-5 py-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:bg-blue-50 text-neutral-800 hover:text-blue-600 transition-all text-base font-medium shadow-sm">
-          {isZh ? '🎓 帮助中心' : '🎓 Help'}
-        </Link>
-        <Link href={`/${locale}/about`} className="px-5 py-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:bg-blue-50 text-neutral-800 hover:text-blue-600 transition-all text-base font-medium shadow-sm">
-          {isZh ? '💡 关于我们' : '💡 About'}
-        </Link>
-        <Link href={`/${locale}/contact`} className="px-5 py-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:bg-blue-50 text-neutral-800 hover:text-blue-600 transition-all text-base font-medium shadow-sm">
-          {isZh ? '📬 联系我们' : '📬 Contact'}
-        </Link>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {[
+          { href: '', zh: '返回首页', en: 'Home', icon: Home },
+          { href: 'help', zh: '帮助中心', en: 'Help', icon: GraduationCap },
+          { href: 'about', zh: '关于我们', en: 'About', icon: Lightbulb },
+          { href: 'contact', zh: '联系我们', en: 'Contact', icon: Mail },
+        ].map(item => (
+          <Link
+            key={item.href || 'home'}
+            href={`/${locale}${item.href ? '/' + item.href : ''}`}
+            className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-4 py-2 text-[12.5px] font-semibold text-neutral-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700"
+          >
+            <item.icon className="h-3.5 w-3.5 text-neutral-400" />
+            {isZh ? item.zh : item.en}
+          </Link>
+        ))}
       </div>
     </div>
   )

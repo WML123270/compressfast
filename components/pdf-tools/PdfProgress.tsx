@@ -26,7 +26,7 @@ export function PdfProgress({ done, total, label, indeterminate = false }: PdfPr
         aria-valuenow={indeterminate ? undefined : pct}
       >
         <div
-          className={`h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 transition-all duration-300 ${
+          className={`h-full rounded-full bg-gradient-to-r from-brand-600 to-sky-500 transition-all duration-300 ${
             indeterminate ? 'w-1/3 animate-pulse' : ''
           }`}
           style={indeterminate ? undefined : { width: `${pct}%` }}

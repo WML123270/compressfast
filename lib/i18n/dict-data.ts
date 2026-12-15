@@ -13,7 +13,7 @@ export const zh = {
   'dropzone.hintPro': 'Pro: 最多 {maxFiles} 张，单张 {maxSize}',
   'dropzone.hint': '最多 {maxFiles} 张，单张 {maxSize}',
   'dropzone.paste': '也支持 Ctrl+V 粘贴',
-  'dropzone.camera': '📷 拍照压缩',
+  'dropzone.camera': '拍照压缩',
   'dropzone.remaining': '还能添加 {n} 张',
   'dropzone.error.tooLarge': '文件过大 (max {maxSize})',
   'dropzone.error.unsupported': '不支持的格式',

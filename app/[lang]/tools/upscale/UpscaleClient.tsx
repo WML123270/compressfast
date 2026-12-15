@@ -288,7 +288,7 @@ export default function UpscaleClient() {
             <button
               onClick={run}
               disabled={locked || busy}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-brand-600 to-sky-500 text-white font-semibold hover:opacity-90 disabled:opacity-50"
             >
               {status === 'loading-model' || status === 'processing' ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -429,7 +429,7 @@ export default function UpscaleClient() {
                 <span className="font-semibold text-gray-700">{resultDims.w}×{resultDims.h}</span>
               </p>
             )}
-            <button onClick={download} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:opacity-90">
+            <button onClick={download} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-brand-600 to-sky-500 text-white font-semibold hover:opacity-90">
               <Download className="w-4 h-4" /> {isZh ? '下载放大图 PNG' : 'Download upscaled PNG'}
             </button>
           </div>

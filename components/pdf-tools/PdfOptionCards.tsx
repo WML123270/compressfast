@@ -40,7 +40,7 @@ export function PdfOptionCards<T extends string>({
             }`}
           >
             {option.badge && (
-              <span className="absolute -top-2 right-2 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-white">
+              <span className="absolute -top-2 right-2 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-gradient-to-r from-brand-600 to-sky-500 text-white">
                 {option.badge}
               </span>
             )}

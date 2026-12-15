@@ -53,13 +53,11 @@ export default function ToolClient({ defaultSettings }: Props) {
   }, [])
 
   return (
-    <>
+    <div className="space-y-3">
       <DropZone />
-      <div className="max-w-2xl mx-auto">
-        <QuotaBanner />
-      </div>
+      <QuotaBanner />
       <CompressionControls />
       <ImageList />
-    </>
+    </div>
   )
 }

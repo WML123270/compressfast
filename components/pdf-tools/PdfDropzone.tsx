@@ -124,7 +124,7 @@ export function PdfDropzone({
                 {hint ?? (isZh ? '支持 .pdf，文件不会上传到服务器' : 'PDF files only — nothing is uploaded')}
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-brand-600 to-sky-500 text-white text-xs font-semibold">
               <FileText className="w-3.5 h-3.5" />
               {isZh ? '选择 PDF' : 'Select PDF'}
             </span>

@@ -296,7 +296,7 @@ export default function RemoveBgClient() {
             <button
               onClick={run}
               disabled={locked || busy}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-brand-600 to-sky-500 text-white font-semibold hover:opacity-90 disabled:opacity-50"
             >
               {busy ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -469,7 +469,7 @@ export default function RemoveBgClient() {
           </div>
 
           <div className="p-4 flex justify-center">
-            <button onClick={download} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:opacity-90">
+            <button onClick={download} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-brand-600 to-sky-500 text-white font-semibold hover:opacity-90">
               <Download className="w-4 h-4" />
               {bgMode === 'transparent'
                 ? (isZh ? '下载透明 PNG' : 'Download transparent PNG')

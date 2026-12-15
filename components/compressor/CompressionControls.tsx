@@ -25,40 +25,44 @@ export function CompressionControls() {
   if (!hasFiles) return null
 
   return (
-    <div className="bg-gray-50 backdrop-blur-xl border border-gray-200 rounded-2xl p-5 space-y-5 animate-slide-up">
+    <div className="animate-slide-up rounded-2xl border border-neutral-200/70 bg-white p-4 shadow-[0_1px_2px_rgba(20,22,42,0.04),0_18px_40px_-24px_rgba(20,22,42,0.18)] sm:p-5">
       {/* Header */}
-      <div className="flex items-center gap-2 font-semibold text-neutral-900">
-        <Settings2 className="w-4 h-4 text-blue-600" />
-        <span>{t('controls.title')}</span>
+      <div className="mb-4 flex flex-wrap items-center gap-2 border-b border-neutral-100 pb-3">
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+          <Settings2 className="h-4 w-4" />
+        </span>
+        <span className="text-[14px] font-bold text-neutral-900">{t('controls.title')}</span>
         {hasPending && (
-          <span className="text-amber-400 font-normal">
+          <span className="text-[12px] font-medium text-amber-600">
             {t('controls.pendingHint')}
           </span>
         )}
       </div>
 
-      {/* Quality mode sections */}
-      {!options.targetKB && (
-        <>
-          <QualityPresets />
-          <PlatformPresets />
-          <ScenePresets />
-          <QualitySpeedControls />
-        </>
-      )}
+      <div className="space-y-5">
+        {/* Quality mode sections */}
+        {!options.targetKB && (
+          <>
+            <QualityPresets />
+            <PlatformPresets />
+            <ScenePresets />
+            <QualitySpeedControls />
+          </>
+        )}
 
-      {/* Mode toggle + target KB input */}
-      <CompressionModeToggle />
+        {/* Mode toggle + target KB input */}
+        <CompressionModeToggle />
 
-      {/* Resize controls */}
-      <ResizeControls />
+        {/* Resize controls */}
+        <ResizeControls />
 
-      {/* Format selector + AVIF section */}
-      <FormatSelector />
-      <AvifSection />
+        {/* Format selector + AVIF section */}
+        <FormatSelector />
+        <AvifSection />
 
-      {/* Custom presets (海外版 only, Pro gated) */}
-      <PresetManager />
+        {/* Custom presets (海外版 only, Pro gated) */}
+        <PresetManager />
+      </div>
     </div>
   )
 }

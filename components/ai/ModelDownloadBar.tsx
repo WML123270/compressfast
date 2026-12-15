@@ -67,7 +67,7 @@ export default function ModelDownloadBar({ done, total, cached, isZh }: ModelDow
         aria-valuenow={total > 0 ? pct : undefined}
       >
         <div
-          className={`h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 transition-[width] duration-200 ${
+          className={`h-full rounded-full bg-gradient-to-r from-brand-600 to-sky-500 transition-[width] duration-200 ${
             total === 0 ? 'animate-pulse' : ''
           }`}
           style={{ width: total > 0 ? `${Math.max(pct, 2)}%` : '100%' }}

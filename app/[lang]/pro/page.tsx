@@ -406,32 +406,32 @@ export default function ProPage() {
       ]
 
   return (
-    <div className="max-w-3xl mx-auto px-4 pt-8 pb-24 sm:py-12 space-y-8">
-      <Link href={`/${locale}`} className="inline-flex items-center gap-1 text-neutral-600 hover:text-blue-600 transition-colors">
+    <div className="mx-auto max-w-[1000px] px-4 pb-24 pt-8 sm:py-12 space-y-9">
+      <Link href={`/${locale}`} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-neutral-500 transition-colors hover:text-brand-600">
         <ArrowLeft className="w-4 h-4" /> {t('vs.back')}
       </Link>
 
       {/* Hero */}
       <section className="text-center">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-medium mb-3">
+        <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11.5px] font-bold text-amber-700">
           <Crown className="w-3 h-3" /> {t('pro.heading')}
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900">{t('pro.heading')}</h1>
-        <p className="text-neutral-800 mt-2">{t('pro.subtitle')}</p>
-        <p className="text-neutral-700 mt-1 text-sm">
+        <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-neutral-900 sm:text-[40px]">{t('pro.heading')}</h1>
+        <p className="mt-2 text-[14px] text-neutral-600 sm:text-[15.5px]">{t('pro.subtitle')}</p>
+        <p className="mt-1.5 text-[13px] text-neutral-500">
           {isZh
             ? '解锁本地 AI 抠图/放大、AVIF 超小体积、水印与 500 张批量处理。'
             : 'Unlock on-device AI background removal, upscaling, AVIF output, watermarks and 500-image batches.'}
         </p>
         {!isPro && (
           <>
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11.5px]">
               {(isZh
                 ? ['一次付费 · 无订阅', '5 台设备通用', '本地处理 · 不上传']
                 : ['One-time payment', '5 devices', 'Local · no upload']
               ).map((item) => (
-                <span key={item} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gray-50 border border-gray-200 text-neutral-700">
-                  <Check className="w-3 h-3 text-green-600" /> {item}
+                <span key={item} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-2.5 py-1 font-medium text-neutral-600">
+                  <Check className="w-3 h-3 text-emerald-600" /> {item}
                 </span>
               ))}
             </div>
@@ -440,7 +440,7 @@ export default function ProPage() {
                 trackPro('intent', 'hero_cta')
                 document.getElementById('buy')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
               }}
-              className="mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-semibold text-sm shadow-sm transition-all"
+              className="btn-primary mt-5 px-6 py-2.5 text-[13.5px]"
             >
               <Crown className="w-4 h-4" />
               {isZh ? `立即升级 · ${price}` : `Upgrade now · ${price}`}
@@ -500,20 +500,21 @@ export default function ProPage() {
                   setForgotEmail(email)
                   lookupCode(email, 6)
                 }}
-                className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs transition-colors"
+                className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-700"
               >
                 <RefreshCw className="w-3.5 h-3.5" /> {isZh ? '查询激活码' : 'Find my code'}
               </button>
             </div>
           )}
 
-          <div className="rounded-2xl border-2 border-blue-200 bg-gradient-to-b from-blue-50/70 to-white p-5 sm:p-6 shadow-sm">
-            <div className="text-center">
+          <div className="relative overflow-hidden rounded-3xl border border-brand-200/70 bg-gradient-to-b from-brand-50/80 via-white to-sky-50/60 p-5 shadow-[0_1px_2px_rgba(20,22,42,0.04),0_24px_50px_-28px_rgba(124,92,255,0.55)] sm:p-6">
+            <span className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-brand-200/40 blur-3xl" />
+            <div className="relative text-center">
               <div className="flex items-baseline justify-center gap-2">
-                <span className="text-4xl font-bold text-neutral-900">{price}</span>
-                <span className="text-sm text-neutral-600">{isZh ? '一次买断' : 'one-time'}</span>
+                <span className="text-[40px] font-extrabold tracking-tight text-neutral-900">{price}</span>
+                <span className="text-[13px] font-medium text-neutral-500">{isZh ? '一次买断' : 'one-time'}</span>
               </div>
-              <p className="text-neutral-700 text-sm mt-1">
+              <p className="mt-1 text-[12.5px] text-neutral-500">
                 {isZh ? '永久有效 · 一个激活码 5 台设备通用 · 无需订阅' : 'Lifetime access · 5 devices per code · no subscription'}
               </p>
             </div>
@@ -703,7 +704,7 @@ export default function ProPage() {
                   <button
                     onClick={handleCnPay}
                     disabled={cnLoading}
-                    className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold rounded-xl transition-colors text-base flex items-center justify-center gap-2 shadow-sm"
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-sky-500 py-3 text-[14.5px] font-bold text-white shadow-[0_14px_30px_-14px_rgba(124,92,255,0.85)] transition-all hover:brightness-105 disabled:opacity-50"
                   >
                     {cnLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : (isZh ? `去支付 ${price}（微信 / 支付宝）` : `Pay ${price} via WeChat / Alipay`)}
                   </button>
@@ -775,7 +776,7 @@ export default function ProPage() {
                 <button
                   onClick={handleBuy}
                   disabled={buyLoading}
-                  className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold rounded-xl transition-colors text-base flex items-center justify-center gap-2 shadow-sm"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-sky-500 py-3 text-[14.5px] font-bold text-white shadow-[0_14px_30px_-14px_rgba(124,92,255,0.85)] transition-all hover:brightness-105 disabled:opacity-50"
                 >
                   {buyLoading ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
@@ -882,7 +883,7 @@ export default function ProPage() {
                 trackPro('intent', 'table_cta')
                 document.getElementById('buy')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-semibold text-sm shadow-sm transition-all"
+              className="btn-primary px-5 py-2.5 text-[13.5px]"
             >
               <Crown className="w-4 h-4" />
               {isZh ? `升级 Pro · ${price}` : `Upgrade to Pro · ${price}`}
@@ -998,7 +999,7 @@ export default function ProPage() {
             <button
               onClick={handleLookup}
               disabled={resending || !forgotEmail.includes('@')}
-              className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white rounded-lg font-medium text-sm transition-colors"
+              className="rounded-full bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 disabled:opacity-50"
             >
               {resending ? <Loader2 className="w-4 h-4 animate-spin" /> : (isZh ? '查找' : 'Look Up')}
             </button>
@@ -1099,7 +1100,7 @@ export default function ProPage() {
               trackPro('intent', 'mobile_sticky')
               document.getElementById('buy')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
             }}
-            className="flex-shrink-0 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-semibold text-sm transition-all"
+            className="flex-shrink-0 rounded-full bg-brand-600 px-5 py-2.5 text-[13px] font-bold text-white transition-all hover:bg-brand-700"
           >
             {isZh ? '立即升级' : 'Upgrade'}
           </button>

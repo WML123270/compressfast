@@ -683,7 +683,7 @@ export default function ImageToPdfClient() {
           <button
             onClick={generate}
             disabled={busy}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow-lg shadow-blue-500/20 hover:opacity-90 disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-sky-500 text-white font-semibold shadow-lg shadow-blue-500/20 hover:opacity-90 disabled:opacity-60"
           >
             {generating ? <Loader2 className="w-5 h-5 animate-spin" /> : <FileText className="w-5 h-5" />}
             {generating
@@ -695,7 +695,7 @@ export default function ImageToPdfClient() {
           {generating && (
             <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-cyan-500 to-blue-600 transition-all"
+                className="h-full bg-gradient-to-r from-brand-600 to-sky-500 transition-all"
                 style={{ width: `${pct}%` }}
               />
             </div>
@@ -718,7 +718,7 @@ export default function ImageToPdfClient() {
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
             <button
               onClick={download}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:opacity-90"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-brand-600 to-sky-500 text-white font-semibold hover:opacity-90"
             >
               <Download className="w-4 h-4" /> {isZh ? '下载 PDF' : 'Download PDF'}
             </button>

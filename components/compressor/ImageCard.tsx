@@ -16,6 +16,8 @@ import { ImageAdjustModal } from './ImageAdjustModal'
 
 interface ImageCardProps { image: ImageFile; index?: number; showDragHandle?: boolean; selected?: boolean; onSelect?: (id: string) => void }
 
+const iconBtn = 'flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg p-1.5 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900'
+
 export function ImageCard({ image, showDragHandle, selected, onSelect }: ImageCardProps) {
   const { t } = useT()
   const { removeFile, compressOne, rotateImage, flipImage, resetTransform, cropImage, adjustImage, naming } = useCompressionStore()
@@ -75,41 +77,41 @@ export function ImageCard({ image, showDragHandle, selected, onSelect }: ImageCa
   }
 
   return (
-    <div className="border border-gray-200 rounded-xl p-3 sm:p-4 bg-white hover:shadow-sm transition-shadow">
+    <div className="rounded-2xl border border-neutral-200/70 bg-white p-3 transition-shadow hover:shadow-[0_1px_2px_rgba(20,22,42,0.04),0_18px_40px_-24px_rgba(20,22,42,0.18)] sm:p-3.5">
       <div className="flex items-center gap-3">
         {/* Selection checkbox — only for done images */}
         {image.status === 'done' && onSelect && (
           <button
             onClick={(e) => { e.stopPropagation(); onSelect(image.id) }}
-            className="flex-shrink-0 text-neutral-700 hover:text-blue-600 transition-colors p-0.5 -ml-1 min-w-[28px] min-h-[28px] flex items-center justify-center"
+            className={`-ml-1 flex min-h-[28px] min-w-[28px] flex-shrink-0 items-center justify-center p-0.5 transition-colors ${selected ? 'text-brand-600' : 'text-neutral-400 hover:text-neutral-700'}`}
             title={t(selected ? 'card.deselect' : 'card.select')}
           >
             {selected
-              ? <CheckSquare className="w-5 h-5 text-blue-600" />
-              : <Square className="w-5 h-5" />
+              ? <CheckSquare className="h-5 w-5" />
+              : <Square className="h-5 w-5" />
             }
           </button>
         )}
         {showDragHandle && (
-          <div className="flex-shrink-0 text-neutral-800 hover:text-neutral-700 cursor-grab active:cursor-grabbing -ml-1">
-            <GripVertical className="w-4 h-4" />
+          <div className="-ml-1 flex-shrink-0 cursor-grab text-neutral-400 hover:text-neutral-700 active:cursor-grabbing">
+            <GripVertical className="h-4 w-4" />
           </div>
         )}
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-gray-100 overflow-hidden flex-shrink-0 border border-gray-300 flex items-center justify-center">
+        <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 sm:h-14 sm:w-14">
           <img
             src={image.previewUrl}
             alt={image.file.name}
             loading="lazy"
-            className="max-w-full max-h-full object-contain"
+            className="max-h-full max-w-full object-contain"
             style={{
               transform: `rotate(${image.rotation}deg) scaleX(${image.flipH ? -1 : 1}) scaleY(${image.flipV ? -1 : 1})`,
             }}
           />
         </div>
 
-        <div className="flex-1 min-w-0">
-          <p className="font-medium text-neutral-900 truncate text-sm sm:text-base">{image.file.name}</p>
-          <p className="text-neutral-700 mt-0.5 text-xs sm:text-sm">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[13.5px] font-semibold text-neutral-900 sm:text-sm">{image.file.name}</p>
+          <p className="mt-0.5 text-[11.5px] text-neutral-500">
             {formatFileSize(image.originalSize)}
             {image.width > 0 && image.height > 0 && (
               <span className="hidden sm:inline"> · {image.width}×{image.height}</span>
@@ -117,18 +119,18 @@ export function ImageCard({ image, showDragHandle, selected, onSelect }: ImageCa
           </p>
         </div>
 
-        <div className="flex items-center gap-2 flex-shrink-0">
+        <div className="flex flex-shrink-0 items-center gap-1.5">
           {image.status === 'pending' && (
-            <span className="text-neutral-600">{t('card.pending')}</span>
+            <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11.5px] font-medium text-neutral-500">{t('card.pending')}</span>
           )}
 
           {image.status === 'compressing' && (
-            <div className="flex items-center gap-1 text-blue-600">
-              <Loader2 className="w-4 h-4 animate-spin" />
+            <div className="flex items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-1 text-brand-600">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
               {image.targetProgress ? (
-                <span className="text-xs">{t('card.compressingQuality', { quality: image.targetProgress.quality, currentKB: image.targetProgress.currentKB })}</span>
+                <span className="text-[11.5px] font-medium">{t('card.compressingQuality', { quality: image.targetProgress.quality, currentKB: image.targetProgress.currentKB })}</span>
               ) : (
-                <span className="text-xs">{t('card.compressing')}</span>
+                <span className="text-[11.5px] font-medium">{t('card.compressing')}</span>
               )}
             </div>
           )}
@@ -136,29 +138,29 @@ export function ImageCard({ image, showDragHandle, selected, onSelect }: ImageCa
           {image.status === 'done' && (
             <div className="flex items-center gap-2">
               {/* Mobile: compact info + download */}
-              <div className="sm:hidden flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 sm:hidden">
                 {image.qualityTier && (
-                  <span className={`px-1 py-0.5 rounded text-[10px] font-medium ${QUALITY_TIER_COLORS[image.qualityTier as QualityTier]}`}>
+                  <span className={`rounded px-1 py-0.5 text-[10px] font-medium ${QUALITY_TIER_COLORS[image.qualityTier as QualityTier]}`}>
                     {t(`quality.${image.qualityTier}`)}
                   </span>
                 )}
-                <span className="text-blue-500 text-xs font-medium">{ratio.toFixed(0)}%</span>
+                <span className="text-[11.5px] font-bold text-brand-600">{ratio.toFixed(0)}%</span>
               </div>
               {/* Desktop: full info */}
-              <div className="text-right hidden sm:block">
+              <div className="hidden text-right sm:block">
                 <div className="flex items-center gap-1.5">
                   {image.qualityTier && (
-                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${QUALITY_TIER_COLORS[image.qualityTier as QualityTier]}`}>
+                    <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${QUALITY_TIER_COLORS[image.qualityTier as QualityTier]}`}>
                       {t(`quality.${image.qualityTier}`)}
                     </span>
                   )}
-                  <p className="text-blue-500 font-medium">{t('card.reduced', { ratio: ratio.toFixed(0) })}</p>
+                  <p className="text-[13px] font-bold text-brand-600">{t('card.reduced', { ratio: ratio.toFixed(0) })}</p>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <p className="text-neutral-700">{formatFileSize(image.compressedSize!)}</p>
+                <div className="flex items-center justify-end gap-1.5">
+                  <p className="text-[12px] text-neutral-500">{formatFileSize(image.compressedSize!)}</p>
                   {image.metadataStripped && (
-                    <span className="inline-flex items-center gap-0.5 text-blue-500" title={t('quality.privacy')}>
-                      <ShieldCheck className="w-3 h-3" />
+                    <span className="inline-flex items-center gap-0.5 text-emerald-600" title={t('quality.privacy')}>
+                      <ShieldCheck className="h-3 w-3" />
                     </span>
                   )}
                 </div>
@@ -168,12 +170,12 @@ export function ImageCard({ image, showDragHandle, selected, onSelect }: ImageCa
                 disabled={downloading}
                 title={downloading ? t('card.exporting') : t('card.download')}
                 aria-label={downloading ? t('card.exporting') : t('card.download')}
-                className="flex items-center gap-1 px-2 py-1.5 sm:px-2.5 sm:py-1.5 font-medium text-white bg-blue-600 hover:bg-blue-600 disabled:bg-blue-400 rounded-lg transition-colors text-xs sm:text-sm"
+                className="flex items-center gap-1 rounded-full bg-gradient-to-r from-brand-600 to-sky-500 px-2.5 py-1.5 text-[11.5px] font-semibold text-white transition-all hover:brightness-105 disabled:opacity-60 sm:px-3"
               >
                 {downloading ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="h-3.5 w-3.5" />
                 )}
                 <span className="hidden sm:inline">{downloading ? t('card.exporting') : t('card.download')}</span>
               </button>
@@ -182,9 +184,9 @@ export function ImageCard({ image, showDragHandle, selected, onSelect }: ImageCa
 
           {image.status === 'error' && (
             <div className="flex items-center gap-1">
-              <span className="text-red-400 text-xs sm:text-sm truncate max-w-[80px] sm:max-w-none">{image.error || t('card.failed')}</span>
-              <button onClick={() => compressOne(image.id)} className="p-1 text-neutral-700 hover:text-blue-600 flex-shrink-0" title={t('card.retry')}>
-                <RotateCcw className="w-4 h-4" />
+              <span className="max-w-[80px] truncate text-[11.5px] text-red-500 sm:max-w-none">{image.error || t('card.failed')}</span>
+              <button onClick={() => compressOne(image.id)} className="flex-shrink-0 rounded-lg p-1 text-neutral-500 hover:bg-neutral-100 hover:text-brand-600" title={t('card.retry')}>
+                <RotateCcw className="h-4 w-4" />
               </button>
             </div>
           )}
@@ -192,76 +194,60 @@ export function ImageCard({ image, showDragHandle, selected, onSelect }: ImageCa
           {image.status === 'done' && (
             <button
               onClick={() => setShowPreview(!showPreview)}
-              className="p-1 text-neutral-700 hover:text-neutral-600"
+              className="rounded-lg p-1 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700"
               title={t('card.preview')}
             >
-              {showPreview ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              {showPreview ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </button>
           )}
 
-          <button onClick={() => removeFile(image.id)} className="p-1 text-neutral-800 hover:text-red-500" title={t('card.remove')}>
-            <X className="w-4 h-4" />
+          <button onClick={() => removeFile(image.id)} className="rounded-lg p-1 text-neutral-400 transition-colors hover:bg-red-50 hover:text-red-500" title={t('card.remove')}>
+            <X className="h-4 w-4" />
           </button>
         </div>
       </div>
 
       {/* Transform toolbar — only for non-compressing images */}
       {image.status !== 'compressing' && (
-        <div className="flex items-center gap-0.5 sm:gap-1 mt-2 pt-2 border-gray-200">
-          <span className="text-neutral-700 mr-0.5 hidden sm:inline text-xs">{t('card.edit')}:</span>
-          <button
-            onClick={() => setShowCrop(true)}
-            className="p-2 sm:p-1.5 text-neutral-700 hover:text-neutral-900 hover:bg-gray-50 active:bg-gray-100 rounded-lg transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
-            title={t('card.crop')}
-          >
-            <Crop className="w-4 h-4" />
+        <div className="mt-2.5 flex items-center gap-0.5 border-t border-neutral-100 pt-2 sm:gap-1">
+          <span className="mr-1 hidden text-[11.5px] font-medium text-neutral-400 sm:inline">{t('card.edit')}</span>
+          <button onClick={() => setShowCrop(true)} className={iconBtn} title={t('card.crop')}>
+            <Crop className="h-4 w-4" />
           </button>
-          <button
-            onClick={() => setShowAdjust(true)}
-            className="p-2 sm:p-1.5 text-neutral-700 hover:text-neutral-900 hover:bg-gray-50 active:bg-gray-100 rounded-lg transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
-            title={t('card.adjust')}
-          >
-            <SlidersHorizontal className="w-4 h-4" />
+          <button onClick={() => setShowAdjust(true)} className={iconBtn} title={t('card.adjust')}>
+            <SlidersHorizontal className="h-4 w-4" />
           </button>
-          <span className="w-px h-5 bg-gray-200 mx-0.5 sm:mx-1" />
-          <button
-            onClick={() => rotateImage(image.id, 'ccw')}
-            className="p-2 sm:p-1.5 text-neutral-700 hover:text-neutral-900 hover:bg-gray-50 active:bg-gray-100 rounded-lg transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
-            title={t('card.rotateCcw')}
-          >
-            <RotateCcw className="w-4 h-4" />
+          <span className="mx-0.5 h-4 w-px bg-neutral-200 sm:mx-1" />
+          <button onClick={() => rotateImage(image.id, 'ccw')} className={iconBtn} title={t('card.rotateCcw')}>
+            <RotateCcw className="h-4 w-4" />
           </button>
-          <button
-            onClick={() => rotateImage(image.id, 'cw')}
-            className="p-2 sm:p-1.5 text-neutral-700 hover:text-neutral-900 hover:bg-gray-50 active:bg-gray-100 rounded-lg transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
-            title={t('card.rotateCw')}
-          >
-            <RotateCw className="w-4 h-4" />
+          <button onClick={() => rotateImage(image.id, 'cw')} className={iconBtn} title={t('card.rotateCw')}>
+            <RotateCw className="h-4 w-4" />
           </button>
-          <span className="w-px h-5 bg-gray-200 mx-0.5 sm:mx-1" />
+          <span className="mx-0.5 h-4 w-px bg-neutral-200 sm:mx-1" />
           <button
             onClick={() => flipImage(image.id, 'h')}
-            className={`p-2 sm:p-1.5 rounded-lg transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center ${image.flipH ? 'text-blue-600 bg-brand-900/30 ring-1 ring-brand-800' : 'text-neutral-700 hover:text-neutral-900 hover:bg-gray-50 active:bg-gray-100'}`}
+            className={`flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg p-1.5 transition-colors ${image.flipH ? 'bg-brand-50 text-brand-600 ring-1 ring-brand-200' : 'text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900'}`}
             title={t('card.flipH')}
           >
-            <FlipHorizontal className="w-4 h-4" />
+            <FlipHorizontal className="h-4 w-4" />
           </button>
           <button
             onClick={() => flipImage(image.id, 'v')}
-            className={`p-2 sm:p-1.5 rounded-lg transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center ${image.flipV ? 'text-blue-600 bg-brand-900/30 ring-1 ring-brand-800' : 'text-neutral-700 hover:text-neutral-900 hover:bg-gray-50 active:bg-gray-100'}`}
+            className={`flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg p-1.5 transition-colors ${image.flipV ? 'bg-brand-50 text-brand-600 ring-1 ring-brand-200' : 'text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900'}`}
             title={t('card.flipV')}
           >
-            <FlipVertical className="w-4 h-4" />
+            <FlipVertical className="h-4 w-4" />
           </button>
           {(image.rotation !== 0 || image.flipH || image.flipV) && (
             <>
-              <span className="w-px h-5 bg-gray-200 mx-0.5 sm:mx-1" />
+              <span className="mx-0.5 h-4 w-px bg-neutral-200 sm:mx-1" />
               <button
                 onClick={() => resetTransform(image.id)}
-                className="p-2 sm:p-1.5 text-amber-500 hover:text-red-500 hover:bg-red-900/20 active:bg-red-900/30 rounded-lg transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
+                className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg p-1.5 text-amber-500 transition-colors hover:bg-amber-50 hover:text-amber-700"
                 title={t('card.rotateReset')}
               >
-                <Undo2 className="w-4 h-4" />
+                <Undo2 className="h-4 w-4" />
               </button>
             </>
           )}
@@ -269,16 +255,16 @@ export function ImageCard({ image, showDragHandle, selected, onSelect }: ImageCa
       )}
 
       {showPreview && image.status === 'done' && previewBlobUrlRef.current && (
-        <div className="mt-3 pt-3 border-gray-200">
+        <div className="mt-3 border-t border-neutral-100 pt-3">
           <ImageCompare
             beforeSrc={image.previewUrl}
             afterSrc={previewBlobUrlRef.current}
             beforeLabel={t('card.before')}
             afterLabel={t('card.after')}
           />
-          <div className="flex justify-between mt-2 text-xs">
-            <span className="text-neutral-600">{formatFileSize(image.originalSize)}</span>
-            <span className="text-blue-500 font-medium">
+          <div className="mt-2 flex justify-between text-[11.5px]">
+            <span className="text-neutral-500">{formatFileSize(image.originalSize)}</span>
+            <span className="font-bold text-brand-600">
               {formatFileSize(image.compressedSize!)} · {t('card.reduced', { ratio: ratio.toFixed(0) })}
             </span>
           </div>

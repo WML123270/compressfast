@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { Crown, Gauge } from 'lucide-react'
 import { useCompressionStore } from '@/lib/store/compression-store'
 import { useT } from '@/lib/i18n/context'
 import { isCnDeploy } from '@/lib/utils'
@@ -16,37 +17,52 @@ export function QuotaBanner() {
 
   if (monthlyUsed >= monthlyQuota || serverQuotaExceeded) {
     return (
-      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center">
-        <p className="font-semibold text-amber-800">{t('pro.quotaExceeded')}</p>
-        <p className="text-amber-700 text-sm mt-1">{IS_CN ? '您本月已压缩 100 张图片，免费额度已用完。升级 Pro 即可无限使用。' : t('pro.quotaExceededDesc')}</p>
-        <Link href={`/${locale}/pro`} onClick={() => trackPro('click', 'quota_banner')} className="inline-block mt-3 px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium text-sm transition-colors">
-          {IS_CN ? '升级 Pro · ¥9.9 永久' : locale === 'zh' ? '升级 Pro · $24.99 永久' : 'Upgrade to Pro · $24.99 Lifetime'}
+      <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-b from-amber-50 to-white p-5">
+        <p className="flex items-center gap-2 text-[13.5px] font-bold text-amber-800">
+          <Crown className="h-4 w-4" />
+          {t('pro.quotaExceeded')}
+        </p>
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-amber-700/90">
+          {IS_CN ? '本月 100 张免费额度已用完，升级 Pro 即可无限使用。' : t('pro.quotaExceededDesc')}
+        </p>
+        <Link
+          href={`/${locale}/pro`}
+          onClick={() => trackPro('click', 'quota_banner')}
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-2.5 text-[13px] font-bold text-white shadow-[0_10px_24px_-12px_rgba(245,122,53,0.9)] transition-all hover:brightness-105"
+        >
+          {IS_CN ? '升级 Pro · ¥9.9 永久' : locale === 'zh' ? '升级 Pro · $24.99 永久' : 'Upgrade · $24.99 Lifetime'}
         </Link>
       </div>
     )
   }
 
+  const pct = Math.max(0, Math.min((monthlyUsed / monthlyQuota) * 100, 100))
+
   return (
-    <div className="bg-blue-50 border border-blue-200 rounded-lg px-3 sm:px-4 py-2.5 flex items-center gap-2 sm:gap-3">
-      <span className="text-lg flex-shrink-0">📊</span>
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center justify-between mb-1 gap-2">
-          <span className="text-xs sm:text-sm font-semibold text-blue-800 truncate">
-            {locale === 'zh' ? '本月免费额度' : 'Free this month'}
-          </span>
-          <span className="text-xs sm:text-sm font-bold text-blue-700 tabular-nums whitespace-nowrap">
-            {Math.max(0, monthlyUsed)} <span className="text-blue-400 font-normal">/ {monthlyQuota}</span>
-          </span>
-        </div>
-        <div className="w-full h-2 bg-blue-200 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-blue-600 rounded-full transition-all duration-500"
-            style={{ width: `${Math.max(0, Math.min((monthlyUsed / monthlyQuota) * 100, 100))}%` }}
-          />
-        </div>
+    <div className="rounded-2xl border border-neutral-200/70 bg-white p-4">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5 text-[12px] font-bold text-neutral-600">
+          <Gauge className="h-3.5 w-3.5 text-brand-500" />
+          {locale === 'zh' ? '本月免费额度' : 'Free this month'}
+        </span>
+        <span className="tabular whitespace-nowrap text-[12px] font-bold text-neutral-900">
+          {Math.max(0, monthlyUsed)}
+          <span className="font-medium text-neutral-400"> / {monthlyQuota}</span>
+        </span>
       </div>
-      <Link href={`/${locale}/pro`} onClick={() => trackPro('click', 'quota_banner')} className="flex-shrink-0 px-2.5 sm:px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium transition-colors whitespace-nowrap">
-        {locale === 'zh' ? '升级 Pro' : 'Go Pro'}
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-100">
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-brand-500 to-sky-500 transition-all duration-500"
+          style={{ width: `${pct}%` }}
+        />
+      </div>
+      <Link
+        href={`/${locale}/pro`}
+        onClick={() => trackPro('click', 'quota_banner')}
+        className="mt-3 flex items-center justify-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-3 py-2 text-[12px] font-bold text-neutral-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+      >
+        <Crown className="h-3.5 w-3.5" />
+        {locale === 'zh' ? '升级 Pro 解锁无限' : 'Go Pro — unlimited'}
       </Link>
     </div>
   )

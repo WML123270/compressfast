@@ -371,7 +371,7 @@ export default function StitchImagesClient() {
             onClick={() => inputRef.current?.click()}
             className="w-full px-6 py-10 sm:py-14 flex flex-col items-center gap-3 text-center"
           >
-            <span className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/20">
+            <span className="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-600 to-sky-500 text-white flex items-center justify-center shadow-lg shadow-blue-500/20">
               <ImagePlus className="w-7 h-7" />
             </span>
             <span className="font-semibold text-neutral-800">
@@ -708,7 +708,7 @@ export default function StitchImagesClient() {
                 <button
                   type="button"
                   onClick={download}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-blue-500/20 hover:opacity-95 transition-opacity"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-sky-500 text-white font-semibold text-sm shadow-lg shadow-blue-500/20 hover:opacity-95 transition-opacity"
                 >
                   <Download className="w-4 h-4" />
                   {isZh ? '下载拼接图片' : 'Download image'}

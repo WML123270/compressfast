@@ -799,7 +799,7 @@ export default function IdPhotoClient() {
                 type="button"
                 onClick={generate}
                 disabled={busy || detecting}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:opacity-90 disabled:opacity-60"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-sky-500 text-white font-semibold hover:opacity-90 disabled:opacity-60"
               >
                 {busy || detecting ? <Loader2 className="w-4 h-4 animate-spin" /> : <ScanFace className="w-4 h-4" />}
                 {busy
@@ -815,7 +815,7 @@ export default function IdPhotoClient() {
                 <button
                   type="button"
                   onClick={download}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:opacity-90"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-sky-500 text-white font-semibold hover:opacity-90"
                 >
                   <Download className="w-4 h-4" />
                   {isZh ? `下载证件照（${format === 'jpeg' ? 'JPG' : 'PNG'}）` : `Download photo (${format === 'jpeg' ? 'JPG' : 'PNG'})`}
@@ -901,7 +901,7 @@ export default function IdPhotoClient() {
                       <button
                         type="button"
                         onClick={downloadSheet}
-                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:opacity-90"
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-brand-600 to-sky-500 text-white font-semibold hover:opacity-90"
                       >
                         <Download className="w-4 h-4" /> {isZh ? '下载排版图（JPG）' : 'Download sheet (JPG)'}
                       </button>

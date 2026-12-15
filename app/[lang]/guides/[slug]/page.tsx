@@ -165,7 +165,7 @@ export default function GuidePage({ params }: Props) {
         <div className="flex flex-wrap justify-center gap-2 pt-1">
           <Link
             href={`/${params.lang}/tools/${guide.cta?.toolSlug ?? 'compress-images'}`}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-sm font-semibold text-white transition-all"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-500 to-sky-400 hover:from-cyan-300 hover:to-blue-500 text-sm font-semibold text-white transition-all"
           >
             {isZh ? guide.cta?.buttonZh ?? '开始压缩' : guide.cta?.buttonEn ?? 'Compress Now'}{' '}
             <ArrowRight className="w-4 h-4" />

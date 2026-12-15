@@ -117,7 +117,7 @@ export function ImageDrop({
             e.target.value = ''
           }}
         />
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-lg shadow-blue-500/20">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-sky-500 text-white shadow-lg shadow-blue-500/20">
           {loading ? <Loader2 className="h-6 w-6 animate-spin" /> : icon}
         </div>
         <p className="text-base font-semibold text-neutral-900">

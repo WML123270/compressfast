@@ -12,20 +12,20 @@ export function ProductWindow({
   children: React.ReactNode
 }) {
   return (
-    <div className="rounded-[22px] p-[1.5px] bg-gradient-to-b from-transparent via-blue-500/10 to-transparent">
-      <div className="rounded-[20px] bg-white/70 backdrop-blur-xl overflow-hidden shadow-[0_24px_70px_rgba(16,24,40,0.14)]">
+    <div className="rounded-[28px] bg-gradient-to-b from-brand-200/70 via-neutral-200/40 to-sky-200/60 p-[1px] shadow-[0_24px_60px_-28px_rgba(20,22,42,0.35)]">
+      <div className="overflow-hidden rounded-[27px] bg-white/85 backdrop-blur-xl">
         {/* 标题栏 */}
-        <div className="flex items-center gap-2.5 px-4 py-3.5 border-b border-gray-100 bg-white/55">
-          <span className="flex gap-1.5 flex-none">
-            <i className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-            <i className="w-3 h-3 rounded-full bg-[#febc2e]" />
-            <i className="w-3 h-3 rounded-full bg-[#28c840]" />
+        <div className="flex items-center gap-2.5 border-b border-neutral-100 bg-gradient-to-r from-brand-50/60 via-white to-sky-50/60 px-4 py-3">
+          <span className="flex flex-none gap-1.5">
+            <i className="h-2.5 w-2.5 rounded-full bg-brand-400/80" />
+            <i className="h-2.5 w-2.5 rounded-full bg-amber-300/90" />
+            <i className="h-2.5 w-2.5 rounded-full bg-emerald-300/90" />
           </span>
-          <span className="text-[13px] text-neutral-500 font-medium truncate">
+          <span className="truncate text-[12.5px] font-semibold text-neutral-500">
             {locale === 'zh' ? '极速压图 — 浏览器本地' : 'CompressFast — In Browser'}
           </span>
-          <span className="ml-auto text-[11px] text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full flex-none">
-            ⚡ Web Worker
+          <span className="ml-auto flex-none rounded-full border border-brand-100 bg-white/80 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wide text-brand-600">
+            Web Worker
           </span>
         </div>
 

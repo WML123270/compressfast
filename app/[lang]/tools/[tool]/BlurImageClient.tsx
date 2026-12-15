@@ -322,7 +322,7 @@ export default function BlurImageClient() {
             type="button"
             onClick={exportImage}
             disabled={busy}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition-opacity hover:opacity-95 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition-opacity hover:opacity-95 disabled:opacity-60"
           >
             <Download className="h-4 w-4" />
             {busy ? (isZh ? '处理中…' : 'Working…') : isZh ? '下载' : 'Download'}

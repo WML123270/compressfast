@@ -3,9 +3,10 @@ import { TOOLS, TOOL_SLUGS } from '@/lib/tool-pages'
 import type { Metadata } from 'next'
 import type { ComponentType } from 'react'
 import dynamic from 'next/dynamic'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, ArrowLeft, ArrowRight, Lock, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { ToolJsonLd } from '@/components/seo/ToolJsonLd'
+import { toolGlyph } from '@/lib/tool-glyphs'
 
 // Client components for the interactive tool area
 const ToolClient = dynamic(() => import('./ToolClient'), { ssr: false })
@@ -103,44 +104,65 @@ export default function ToolPage({ params }: Props) {
   const isIdPhotoTool = params.tool === 'id-photo'
   const isSplitTool = params.tool === 'split-image'
   const isUtilityTool = isBlurTool || isIcoTool || isBase64Tool || isIdPhotoTool || isSplitTool
+  const Glyph = toolGlyph(params.tool)
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-6 sm:py-10 space-y-6">
+    <div className="mx-auto max-w-[1000px] px-4 py-6 sm:py-9">
       {/* JSON-LD Structured Data */}
       <ToolJsonLd tool={tool} lang={params.lang} siteUrl={siteUrl} />
 
+      {/* 面包屑 */}
+      <div className="mb-5 flex items-center gap-2 text-[12.5px] text-neutral-400">
+        <Link href={`/${params.lang}`} className="transition-colors hover:text-brand-600">
+          {isZh ? '首页' : 'Home'}
+        </Link>
+        <span className="text-neutral-300">/</span>
+        <Link href={`/${params.lang}/tool`} className="transition-colors hover:text-brand-600">
+          {isZh ? '全部工具' : 'Tools'}
+        </Link>
+        <span className="text-neutral-300">/</span>
+        <span className="truncate text-neutral-600">{isZh ? tool.heroTitleZh : tool.heroTitleEn}</span>
+      </div>
+
       {/* Hero */}
-      <section className="text-center space-y-3 pb-2">
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-gray-900">
-          <span>{isZh ? tool.heroTitleZh : tool.heroTitleEn}</span>
+      <section className="mb-6">
+        <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[11.5px] font-bold text-brand-700">
+          <Glyph className="h-3.5 w-3.5" />
+          {isZh ? '浏览器本地处理' : 'Runs in your browser'}
+        </span>
+        <h1 className="text-[26px] font-extrabold leading-tight tracking-tight text-neutral-900 sm:text-[38px]">
+          {isZh ? tool.heroTitleZh : tool.heroTitleEn}
         </h1>
-        <p className="text-sm sm:text-lg text-gray-700 max-w-xl mx-auto">
+        <p className="mt-2.5 max-w-2xl text-[14px] leading-relaxed text-neutral-600 sm:text-[15.5px]">
           {isZh ? tool.heroSubZh : tool.heroSubEn}
         </p>
       </section>
 
       {/* Page-level notice (e.g. AVIF is Pro-only, TIFF multi-page limit) */}
       {tool.callout && (
-        <section className="p-3.5 sm:p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900 leading-relaxed">
+        <section className="mb-5 rounded-2xl border border-amber-200/80 bg-gradient-to-b from-amber-50 to-white p-4 text-[13px] leading-relaxed text-amber-900">
           <p>{isZh ? tool.callout.zh : tool.callout.en}</p>
           {tool.callout.pro && (
             <Link
               href={`/${params.lang}/pro`}
-              className="inline-block mt-1.5 font-semibold text-amber-800 underline underline-offset-2 hover:text-amber-900"
+              className="mt-2 inline-flex items-center gap-1 font-bold text-amber-700 underline underline-offset-2 hover:text-amber-900"
             >
-              {isZh ? '查看 Pro 权益 →' : 'See Pro benefits →'}
+              {isZh ? '查看 Pro 权益' : 'See Pro benefits'}
+              <ArrowRight className="h-3 w-3" />
             </Link>
           )}
         </section>
       )}
 
       {/* Interactive Tool Area */}
-      {SpecialClient
-        ? <SpecialClient />
-        : <ToolClient key={params.tool} defaultSettings={tool.defaultSettings} />}
+      <div className="mb-8">
+        {SpecialClient
+          ? <SpecialClient />
+          : <ToolClient key={params.tool} defaultSettings={tool.defaultSettings} />}
+      </div>
 
       {/* Content Intro — explains what this tool does with SEO-rich text */}
-      <section className="prose prose-sm max-w-none text-gray-700 leading-relaxed space-y-3">
+      <section className="prose-page rounded-2xl border border-neutral-200/70 bg-white p-5 sm:p-6">
         <p>
           {isZh ? tool.descriptionZh : tool.descriptionEn}
         </p>
@@ -185,11 +207,11 @@ export default function ToolPage({ params }: Props) {
 
       {/* Size-chart guide link (ID photo) */}
       {isIdPhotoTool && (
-        <section className="p-4 rounded-xl bg-cyan-50/70 border border-cyan-100 text-sm text-gray-700 leading-relaxed">
+        <section className="mt-4 rounded-2xl border border-cyan-200/70 bg-cyan-50/60 p-4 text-[13px] leading-relaxed text-neutral-700">
           {isZh ? '不确定该选哪个尺寸？看' : 'Not sure which size to choose? Read the'}{' '}
           <Link
             href={`/${params.lang}/guides/id-photo-sizes`}
-            className="font-medium text-blue-600 hover:underline"
+            className="font-bold text-brand-600 underline underline-offset-2 hover:text-brand-700"
           >
             {isZh ? '证件照尺寸大全' : 'ID photo size chart'}
           </Link>
@@ -201,11 +223,12 @@ export default function ToolPage({ params }: Props) {
 
       {/* Detailed Usage Guide */}
       {((isZh && tool.detailedGuideZh) || (!isZh && tool.detailedGuideEn)) && (
-        <section className="pt-4">
-          <h2 className="font-bold text-gray-900 text-lg mb-4">
+        <section className="mt-10">
+          <p className="eyebrow mb-2">{isZh ? '使用指南' : 'Guide'}</p>
+          <h2 className="section-title mb-4">
             {isZh ? '详细使用指南' : 'Detailed Usage Guide'}
           </h2>
-          <div className="prose prose-sm max-w-none text-gray-700 leading-relaxed space-y-4 p-5 rounded-xl bg-white border border-gray-200">
+          <div className="prose-page rounded-2xl border border-neutral-200/70 bg-white p-5 sm:p-6">
             {(isZh ? tool.detailedGuideZh! : tool.detailedGuideEn!).split('\n\n').filter(Boolean).map((para, i) => (
               <p key={i}>{para}</p>
             ))}
@@ -214,35 +237,42 @@ export default function ToolPage({ params }: Props) {
       )}
 
       {/* Benefits */}
-      <section className="pt-4">
-        <h2 className="font-bold text-gray-900 text-lg mb-4">
+      <section className="mt-10">
+        <p className="eyebrow mb-2">{isZh ? '优势' : 'Benefits'}</p>
+        <h2 className="section-title mb-4">
           {isZh ? '为什么选择我们？' : 'Why Choose CompressFast?'}
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {tool.benefits.map((b, i) => (
-            <div key={i} className="p-5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 transition-all group">
-              <span className="text-2xl">{b.icon}</span>
-              <h3 className="font-semibold text-sm mt-3 mb-1 text-gray-900">{isZh ? b.titleZh : b.titleEn}</h3>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">{isZh ? b.descZh : b.descEn}</p>
+            <div
+              key={i}
+              className="group rounded-2xl border border-neutral-200/70 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-neutral-100 bg-neutral-50 text-[16px] transition-colors group-hover:border-brand-100 group-hover:bg-brand-50">
+                {b.icon}
+              </span>
+              <h3 className="mt-3 text-[13.5px] font-bold text-neutral-900">{isZh ? b.titleZh : b.titleEn}</h3>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-neutral-500">{isZh ? b.descZh : b.descEn}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* How To */}
-      <section className="pt-4">
-        <h2 className="font-bold text-gray-900 text-lg mb-4">
+      <section className="mt-10">
+        <p className="eyebrow mb-2">{isZh ? '流程' : 'How it works'}</p>
+        <h2 className="section-title mb-4">
           {isZh ? '三步完成' : 'How It Works'}
         </h2>
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {tool.howTo.map((step, i) => (
-            <div key={i} className="flex gap-4 p-4 rounded-xl bg-white border border-gray-200">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-sm text-white flex-shrink-0">
+            <div key={i} className="flex items-start gap-4 rounded-2xl border border-neutral-200/70 bg-white p-4">
+              <div className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-sky-500 text-[13px] font-extrabold text-white shadow-[0_6px_14px_-6px_rgba(124,92,255,0.8)]">
                 {step.step}
               </div>
-              <div>
-                <h3 className="font-semibold text-sm text-gray-900">{isZh ? step.titleZh : step.titleEn}</h3>
-                <p className="text-xs sm:text-sm text-gray-600 mt-1">{isZh ? step.descZh : step.descEn}</p>
+              <div className="min-w-0">
+                <h3 className="text-[13.5px] font-bold text-neutral-900">{isZh ? step.titleZh : step.titleEn}</h3>
+                <p className="mt-0.5 text-[12.5px] leading-relaxed text-neutral-500">{isZh ? step.descZh : step.descEn}</p>
               </div>
             </div>
           ))}
@@ -250,38 +280,42 @@ export default function ToolPage({ params }: Props) {
       </section>
 
       {/* FAQ */}
-      <section className="pt-4">
-        <h2 className="font-bold text-gray-900 text-lg mb-4">
+      <section className="mt-10">
+        <p className="eyebrow mb-2">{isZh ? '答疑' : 'FAQ'}</p>
+        <h2 className="section-title mb-4">
           {isZh ? '常见问题' : 'FAQ'}
         </h2>
         <div className="space-y-2">
           {tool.faqs.map((faq, i) => (
-            <details key={i} className="group rounded-xl border border-gray-200 bg-white overflow-hidden">
-              <summary className="flex items-center justify-between gap-2 px-4 sm:px-5 py-3 cursor-pointer list-none">
-                <span className="font-semibold text-sm text-gray-900">{isZh ? faq.qZh : faq.qEn}</span>
-                <ChevronDown className="w-4 h-4 text-gray-600 group-open:rotate-180 transition-transform flex-shrink-0" />
+            <details key={i} className="group overflow-hidden rounded-xl border border-neutral-200/70 bg-white transition-colors open:border-brand-200">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-neutral-50/70 sm:px-5">
+                <span className="text-[13.5px] font-semibold text-neutral-900">{isZh ? faq.qZh : faq.qEn}</span>
+                <ChevronDown className="h-4 w-4 flex-none text-neutral-400 transition-transform group-open:rotate-180" />
               </summary>
-              <p className="px-4 sm:px-5 pb-4 text-sm text-gray-700 leading-relaxed">{isZh ? faq.aZh : faq.aEn}</p>
+              <p className="px-4 pb-4 text-[12.5px] leading-relaxed text-neutral-600 sm:px-5">{isZh ? faq.aZh : faq.aEn}</p>
             </details>
           ))}
         </div>
       </section>
 
       {/* Related Tools */}
-      <section className="pt-4 pb-6">
-        <h2 className="font-bold text-gray-900 text-lg mb-4">
+      <section className="mt-10">
+        <p className="eyebrow mb-2">{isZh ? '相关' : 'Related'}</p>
+        <h2 className="section-title mb-4">
           {isZh ? '相关工具' : 'Related Tools'}
         </h2>
         <div className="flex flex-wrap gap-2">
           {tool.relatedTools.map(slug => {
             const related = TOOLS[slug]
             if (!related) return null
+            const RelatedGlyph = toolGlyph(slug)
             return (
               <Link
                 key={slug}
                 href={`/${params.lang}/tools/${slug}`}
-                className="px-4 py-2 rounded-full bg-white border border-gray-200 text-gray-700 hover:text-blue-600 hover:border-blue-300 transition-all text-sm"
+                className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-2 text-[12.5px] font-semibold text-neutral-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700 hover:shadow-sm"
               >
+                <RelatedGlyph className="h-3.5 w-3.5 text-neutral-400" />
                 {isZh ? related.heroTitleZh : related.heroTitleEn}
               </Link>
             )
@@ -290,17 +324,35 @@ export default function ToolPage({ params }: Props) {
       </section>
 
       {/* Breadcrumb-like link back */}
-      <div className="text-center pt-2 pb-4">
-        <Link href={`/${params.lang}`} className="text-gray-700 hover:text-blue-600 text-sm transition-colors">
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-2 border-t border-neutral-200/70 pt-6">
+        <Link
+          href={`/${params.lang}`}
+          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-4 py-2 text-[12.5px] font-semibold text-neutral-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
           {isPdfTool
-            ? (isZh ? '← 返回首页，浏览更多工具' : '← Back to homepage — explore more tools')
+            ? (isZh ? '返回首页，浏览更多工具' : 'Back home')
             : isStitchTool
-              ? (isZh ? '← 返回首页，浏览更多工具' : '← Back to homepage — explore more tools')
+              ? (isZh ? '返回首页，浏览更多工具' : 'Back home')
               : isTargetSizeTool
-                ? (isZh ? '← 返回首页，浏览更多工具' : '← Back to homepage — explore more tools')
+                ? (isZh ? '返回首页，浏览更多工具' : 'Back home')
                 : isUtilityTool
-                  ? (isZh ? '← 返回首页，浏览更多工具' : '← Back to homepage — explore more tools')
-                  : (isZh ? '← 返回首页，压缩更多图片' : '← Back to homepage — compress more images')}
+                  ? (isZh ? '返回首页，浏览更多工具' : 'Back home')
+                  : (isZh ? '返回首页，压缩更多图片' : 'Back home')}
+        </Link>
+        <Link
+          href={`/${params.lang}/tool`}
+          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-4 py-2 text-[12.5px] font-semibold text-neutral-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700"
+        >
+          <Lock className="h-3.5 w-3.5" />
+          {isZh ? '全部工具' : 'All tools'}
+        </Link>
+        <Link
+          href={`/${params.lang}/pro`}
+          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-brand-600 to-sky-500 px-4 py-2 text-[12.5px] font-bold text-white transition-all hover:brightness-105"
+        >
+          <Zap className="h-3.5 w-3.5" />
+          {isZh ? '升级 Pro' : 'Go Pro'}
         </Link>
       </div>
     </div>
