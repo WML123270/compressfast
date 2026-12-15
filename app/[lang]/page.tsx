@@ -9,7 +9,7 @@ import { QuotaBanner } from '@/components/compressor/QuotaBanner'
 import { formatFileSize } from '@/lib/compression/utils'
 import { getExtensionFromType } from '@/lib/utils'
 import Link from 'next/link'
-import { Shield, Zap, Image, Crown, ArrowRight, Cpu, Lock, Sparkles, BookOpen } from 'lucide-react'
+import { Shield, Zap, Image, Crown, ArrowRight, Cpu, Lock, Sparkles, BookOpen, Upload, SlidersHorizontal, Download } from 'lucide-react'
 import { useT } from '@/lib/i18n/context'
 import { useIsCn } from '@/lib/use-is-cn'
 import { useToast } from '@/components/ui/Toast'
@@ -217,22 +217,21 @@ export default function HomePage() {
       <div className="mx-auto max-w-[1180px] px-4 pb-10 pt-1" aria-busy="true">
         <AnimatedBackground />
 
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-          {/* 无文件时首屏就是唯一上传入口，这里只留示例图占位 */}
-          <div className="min-w-0 space-y-2">
-            <div className="flex items-center gap-3">
-              <div className="h-px flex-1 bg-gradient-to-r from-transparent to-neutral-200" />
-              <p className="whitespace-nowrap text-[11.5px] font-semibold text-neutral-400">{t('dropzone.samples.label')}</p>
-              <div className="h-px flex-1 bg-gradient-to-l from-transparent to-neutral-200" />
+        <div className="grid gap-3.5 lg:grid-cols-[minmax(0,1fr)_340px]">
+          {/* 无文件时首屏就是唯一上传入口，这里只留示例图 + 三步占位 */}
+          <div className="min-w-0 space-y-3.5">
+            <div className="rounded-[22px] border border-white/90 bg-white/80 p-4 shadow-[0_16px_40px_-28px_rgba(96,112,180,0.6)]">
+              <p className="mb-2 text-center text-[11.5px] font-semibold text-neutral-400">{t('dropzone.samples.label')}</p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {[0, 1, 2, 3].map(i => (
+                  <div key={i} className="h-[58px] rounded-xl border border-neutral-200/70 bg-white" />
+                ))}
+              </div>
             </div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {[0, 1, 2, 3].map(i => (
-                <div key={i} className="h-[58px] rounded-xl border border-neutral-200/70 bg-white" />
-              ))}
-            </div>
+            <div className="h-[196px] rounded-[22px] border border-white/90 bg-white/80 shadow-[0_16px_40px_-28px_rgba(96,112,180,0.6)]" />
           </div>
 
-          <aside className="space-y-3">
+          <aside className="space-y-3.5">
             <ProCard locale={locale} isCn={isCn} isPro={false} />
             <LocalCard locale={locale} />
           </aside>
@@ -294,27 +293,89 @@ export default function HomePage() {
       {/* 科技感动画背景（无文件时） */}
       {!hasFiles && <AnimatedBackground />}
 
-      {/* 工具台 —— 左：压缩区，右：Pro / 隐私 / 配额 */}
-      <section className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="min-w-0 space-y-3">
-          <DropZone hideDropBox={!hasFiles} />
+      {/* 工具台 —— 有文件：左压缩区 + 右侧栏；无文件：示例 + 三步指引 + 侧栏 */}
+      {hasFiles ? (
+        <section className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="min-w-0 space-y-3">
+            <DropZone />
+            <CompressionControls />
+            <WatermarkSettings />
+            <ImageList />
+          </div>
 
-          {hasFiles && (
-            <>
-              <CompressionControls />
-              <WatermarkSettings />
-            </>
-          )}
+          <aside className="space-y-3">
+            <ProCard locale={locale} isCn={isCn} isPro={isPro} />
+            <LocalCard locale={locale} />
+            <QuotaBanner />
+          </aside>
+        </section>
+      ) : (
+        <section className="grid gap-3.5 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="min-w-0 space-y-3.5">
+            {/* 示例图：直接进压缩，不用先找图 */}
+            <div className="rounded-[22px] border border-white/90 bg-white/80 p-4 shadow-[0_16px_40px_-28px_rgba(96,112,180,0.6)] backdrop-blur-sm">
+              <DropZone hideDropBox />
+            </div>
 
-          <ImageList />
-        </div>
+            {/* 三步上手 */}
+            <div className="rounded-[22px] border border-white/90 bg-white/80 p-5 shadow-[0_16px_40px_-28px_rgba(96,112,180,0.6)] backdrop-blur-sm">
+              <div className="mb-4 flex items-center justify-between">
+                <p className="text-[15px] font-bold text-neutral-900">
+                  {locale === 'zh' ? '三步就搞定' : 'Three steps, done'}
+                </p>
+                <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700">
+                  {locale === 'zh' ? '全程不上传' : '100% local'}
+                </span>
+              </div>
+              <div className="grid gap-2.5">
+                {[
+                  {
+                    icon: Upload,
+                    zh: '上传图片',
+                    zhSub: '拖拽到首屏、Ctrl+V 粘贴，或用手机拍照，支持一次多张',
+                    en: 'Add images',
+                    enSub: 'Drop on the hero, paste, or shoot — many at once',
+                  },
+                  {
+                    icon: SlidersHorizontal,
+                    zh: '选压缩档位',
+                    zhSub: '清晰优先保画质，体积优先拼大小，右侧实时看压缩率',
+                    en: 'Pick a level',
+                    enSub: 'Quality-first or size-first, with a live ratio',
+                  },
+                  {
+                    icon: Download,
+                    zh: '一键下载',
+                    zhSub: '单张保存，或整批打包成 ZIP，原图留在你的设备上',
+                    en: 'Download',
+                    enSub: 'Save one by one or as a ZIP — nothing uploaded',
+                  },
+                ].map(({ icon: Icon, zh, zhSub, en, enSub }, i) => (
+                  <div key={zh} className="flex items-start gap-3 rounded-2xl bg-neutral-50/80 p-3.5">
+                    <span className="mt-0.5 grid h-8 w-8 flex-none place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-sky-500 text-[12.5px] font-bold text-white">
+                      {i + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-1.5 text-[13.5px] font-bold text-neutral-900">
+                        <Icon className="h-4 w-4 text-brand-500" strokeWidth={1.9} />
+                        {locale === 'zh' ? zh : en}
+                      </p>
+                      <p className="mt-1 text-[12px] leading-snug text-neutral-500">{locale === 'zh' ? zhSub : enSub}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-        <aside className="space-y-3">
-          <ProCard locale={locale} isCn={isCn} isPro={isPro} />
-          <LocalCard locale={locale} />
-          <QuotaBanner />
-        </aside>
-      </section>
+            <QuotaBanner />
+          </div>
+
+          <aside className="space-y-3.5">
+            <ProCard locale={locale} isCn={isCn} isPro={isPro} />
+            <LocalCard locale={locale} />
+          </aside>
+        </section>
+      )}
 
       <PopularTools />
 

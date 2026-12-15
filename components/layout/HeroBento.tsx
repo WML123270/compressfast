@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useCallback, useRef, useState } from 'react'
-import { ArrowRight, Images, Zap, Share2, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Images, Zap, Share2, ShieldCheck, Camera } from 'lucide-react'
 import { useCompressionStore } from '@/lib/store/compression-store'
 import { getLimits } from '@/lib/compression/types'
 import { formatFileSize } from '@/lib/compression/utils'
@@ -18,6 +18,7 @@ export function HeroBento() {
   const { addFiles, isPro } = useCompressionStore()
   const limits = getLimits(isPro)
   const inputRef = useRef<HTMLInputElement>(null)
+  const cameraInputRef = useRef<HTMLInputElement>(null)
   const [dragOver, setDragOver] = useState(false)
 
   const accept = useCallback((list: FileList | null) => {
@@ -96,26 +97,49 @@ export function HeroBento() {
                       : 'Keep the quality, cut the weight — lighter images, faster sharing.'}
                   </p>
 
-                  <button
-                    type="button"
-                    onClick={() => inputRef.current?.click()}
-                    className="group mt-5 flex h-14 w-full max-w-[316px] items-center justify-between rounded-full bg-gradient-to-r from-[#4E8DFF] via-[#6C7CF8] to-[#9B5CF6] pl-6 pr-1.5 text-white shadow-[0_16px_34px_-14px_rgba(96,112,246,0.95)] transition-transform active:scale-[0.99] sm:h-16"
-                  >
-                    <span className="text-[15px] font-semibold sm:text-base">
-                      {isZh ? '点击或拖拽图片到此处' : 'Click or drop images here'}
-                    </span>
-                    <span className="grid h-11 w-11 place-items-center rounded-full bg-white/25 sm:h-12 sm:w-12">
-                      <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </button>
-                  <input
-                    ref={inputRef}
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    className="hidden"
-                    onChange={e => { accept(e.target.files); e.target.value = '' }}
-                  />
+                  <div className="mt-5 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => inputRef.current?.click()}
+                      className="group flex h-14 min-w-0 flex-1 items-center justify-between gap-2 rounded-full bg-gradient-to-r from-[#4E8DFF] via-[#6C7CF8] to-[#9B5CF6] pl-5 pr-1.5 text-white shadow-[0_16px_34px_-14px_rgba(96,112,246,0.95)] transition-transform active:scale-[0.99] sm:h-16"
+                    >
+                      <span className="truncate text-[14px] font-semibold sm:text-[15px]">
+                        {isZh ? '点击或拖拽图片' : 'Click or drop'}
+                      </span>
+                      <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-white/25 sm:h-12 sm:w-12">
+                        <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => cameraInputRef.current?.click()}
+                      title={isZh ? '拍照压缩' : 'Use camera'}
+                      aria-label={isZh ? '拍照压缩' : 'Use camera'}
+                      className="flex h-14 flex-none items-center gap-1.5 rounded-full border border-[#C9D4FF] bg-white/85 px-4 text-[13.5px] font-semibold text-[#4E63E8] shadow-[0_12px_26px_-18px_rgba(96,112,246,0.9)] backdrop-blur-sm transition-colors hover:border-[#A99BF6] hover:text-[#6B4FE4] sm:h-16 lg:w-16 lg:justify-center lg:px-0"
+                    >
+                      <Camera className="h-5 w-5" strokeWidth={1.9} />
+                      <span className="whitespace-nowrap lg:hidden">{isZh ? '拍照' : 'Camera'}</span>
+                    </button>
+
+                    <input
+                      ref={inputRef}
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={e => { accept(e.target.files); e.target.value = '' }}
+                    />
+                    <input
+                      ref={cameraInputRef}
+                      type="file"
+                      accept="image/*"
+                      capture="environment"
+                      multiple
+                      className="hidden"
+                      onChange={e => { accept(e.target.files); e.target.value = '' }}
+                    />
+                  </div>
 
                   <p className="mt-3.5 text-[12px] leading-relaxed text-neutral-500">
                     {isZh
