@@ -1,6 +1,6 @@
 /**
- * 品牌 Logo —— 紫罗兰→青蓝渐变圆角方块 + 压缩箭头图标。
- * 图标沿用桌面 ui/ 的 jisuyatu-favicon.svg（原创品牌资产），只把配色并入新色系。
+ * 品牌 Logo ——「玻璃球 + 橙色托底弧」，与首屏玻璃球/轨道装饰同一套视觉语言。
+ * 渐变牌紫→蓝，球体带边缘光与左上高光，底部橙色弧呼应首屏标题的下划橙线。
  */
 export function BrandLogo({ size = 32, className = '' }: { size?: number; className?: string }) {
   return (
@@ -9,32 +9,41 @@ export function BrandLogo({ size = 32, className = '' }: { size?: number; classN
       height={size}
       viewBox="0 0 120 120"
       fill="none"
+      role="img"
       aria-label="极速压图"
       className={className}
     >
       <defs>
-        <linearGradient id="brandLogoG" x1="10" y1="6" x2="112" y2="116" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#8B72FF" />
-          <stop offset="0.52" stopColor="#7C5CFF" />
-          <stop offset="1" stopColor="#4C8DFF" />
+        <linearGradient id="brandLogoG" x1="14" y1="8" x2="108" y2="116" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#9B7BFF" />
+          <stop offset="0.5" stopColor="#6C7CF8" />
+          <stop offset="1" stopColor="#3FA9FF" />
         </linearGradient>
-        <linearGradient id="brandLogoSheen" x1="20" y1="10" x2="70" y2="70" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.42" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        <linearGradient id="brandLogoSheen" x1="22" y1="12" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
+        <radialGradient id="brandLogoOrb" cx="0.36" cy="0.27" r="0.8">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="0.42" stopColor="#EAF0FF" />
+          <stop offset="0.72" stopColor="#CFC0FF" />
+          <stop offset="1" stopColor="#9EC0FF" />
+        </radialGradient>
       </defs>
-      <rect x="12" y="12" width="96" height="96" rx="28" fill="url(#brandLogoG)" />
-      <rect x="12" y="12" width="96" height="96" rx="28" fill="url(#brandLogoSheen)" />
-      <rect x="32" y="24" width="56" height="26" rx="6" stroke="#fff" strokeWidth="5" fill="none" />
-      <path
-        d="M60 54 L60 66 M53 60 L60 68 L67 60"
-        stroke="#fff"
-        strokeWidth="5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
+
+      <rect x="10" y="10" width="100" height="100" rx="30" fill="url(#brandLogoG)" />
+      <rect x="10" y="10" width="100" height="100" rx="30" fill="url(#brandLogoSheen)" />
+      <rect
+        x="11.2" y="11.2" width="97.6" height="97.6" rx="28.8"
+        stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1.6"
       />
-      <rect x="44" y="72" width="32" height="18" rx="5" stroke="#fff" strokeWidth="5" fill="none" />
+
+      {/* 玻璃球 */}
+      <circle cx="60" cy="55" r="27" fill="url(#brandLogoOrb)" />
+      <ellipse cx="50" cy="44" rx="8.5" ry="5.2" fill="#FFFFFF" opacity="0.95" transform="rotate(-28 50 44)" />
+
+      {/* 橙色托底弧：压下去的动势 */}
+      <path d="M35 89C47 79 73 79 85 89" stroke="#FFB067" strokeWidth="5.5" strokeLinecap="round" fill="none" />
     </svg>
   )
 }
