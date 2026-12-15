@@ -17,7 +17,7 @@ import { useKeyboardShortcuts } from '@/lib/use-keyboard-shortcuts'
 import { AdSlot } from '@/components/layout/AdSlot'
 import { PopularTools } from '@/components/layout/PopularTools'
 import { AnimatedBackground } from '@/components/layout/AnimatedBackground'
-import { Mascot } from '@/components/compressor/Mascot'
+import { HeroBento } from '@/components/layout/HeroBento'
 import { trackPro } from '@/lib/pro-funnel'
 import { ProductWindow } from '@/components/compressor/ProductWindow'
 import { TOOLS } from '@/lib/tool-pages'
@@ -140,51 +140,13 @@ export default function HomePage() {
     { icon: Zap, label: t('trust.batch') },
   ]
 
-  const formatChips = ['PNG', 'JPEG', 'WebP', 'AVIF', 'GIF', 'BMP', 'SVG', 'HEIC']
-
-  /**
-   * Hero 主体 —— SSR 占位版与水合后共用，避免两处样式漂移。
-   * 只放不依赖 store 的内容（Pro 按钮读 isPro，留在水合后的分支里）。
-   */
-  const heroCore = (
-    <>
-      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-medium mb-1 sm:mb-2">
-        <Shield className="w-3 h-3" /> {t('hero.badge')}
-      </div>
-      <div className="relative max-w-2xl mx-auto">
-        <h1 className="text-2xl sm:text-5xl font-extrabold tracking-tight leading-tight px-2">
-          <span className="text-neutral-900">{t('hero.title')}</span>{' '}
-          <span className="text-gradient">{t('hero.highlight')}</span>
-        </h1>
-        <Mascot width={170} className="absolute top-1/2 -translate-y-[20%] -right-14 sm:-right-44 animate-mascot hidden sm:block" />
-      </div>
-      <p className="text-sm sm:text-lg max-w-lg mx-auto text-neutral-700">
-        {t('hero.subtitle')}
-      </p>
-      <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 pt-1 sm:pt-2">
-        {formatChips.map(f => (
-          <span key={f} className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-medium border border-gray-300 text-neutral-700">
-            {f}
-          </span>
-        ))}
-      </div>
-      {isCn && (
-        <p className="text-neutral-600 mt-1">
-          {locale === 'zh' ? '🔒 纯本地处理 · 文件绝不上传' : '🔒 Local Processing · No Upload'}
-        </p>
-      )}
-    </>
-  )
-
   // SSR placeholder for crawlers — 视觉与水合后保持一致，否则用户会看到界面闪变
   if (!mounted) {
     return (
+      <>
+      <HeroBento />
       <div className="max-w-4xl mx-auto px-4 py-6 sm:py-10 space-y-5" aria-busy="true">
         <AnimatedBackground />
-
-        <section className="text-center space-y-3 sm:space-y-4 pb-2 sm:pb-4 pt-2 sm:pt-8">
-          {heroCore}
-        </section>
 
         <ProductWindow locale={locale}>
           <div className="border-[1.5px] border-dashed border-[#cfe0fb] bg-blue-50/60 rounded-2xl px-5 py-7 sm:py-8 text-center">
@@ -284,31 +246,31 @@ export default function HomePage() {
 
         <AdSlot />
       </div>
+      </>
     )
   }
 
   return (
+    <>
+    {!hasFiles && <HeroBento />}
     <div className="max-w-4xl mx-auto px-4 py-6 sm:py-10 space-y-5">
       {/* 科技感动画背景（无文件时） */}
       {!hasFiles && <AnimatedBackground />}
 
-      {/* Hero + Pro button */}
+      {/* Pro 入口（首屏视觉由 HeroBento 承担） */}
       {!hasFiles && (
-        <section className="text-center space-y-3 sm:space-y-4 pb-2 sm:pb-4 pt-2 sm:pt-8">
-          {heroCore}
-          <div className="flex items-center justify-center gap-4 pt-4">
-            {isPro ? (
-              <Link href={`/${locale}/pro`} className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-sm font-semibold text-white transition-all">
-                <Crown className="w-4 h-4" /> {t('pro.active')}
-              </Link>
-            ) : (
-              <Link href={`/${locale}/pro`} onClick={() => trackPro('click', 'home_cta')} className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-sm font-semibold text-white transition-all">
-                <Crown className="w-4 h-4" /> {isCn ? '¥9.9 解锁 Pro' : t('pro.badgePrice')}
-              </Link>
-            )}
-          </div>
+        <section className="flex flex-wrap items-center justify-center gap-4 pb-2">
+          {isPro ? (
+            <Link href={`/${locale}/pro`} className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-sm font-semibold text-white transition-all">
+              <Crown className="w-4 h-4" /> {t('pro.active')}
+            </Link>
+          ) : (
+            <Link href={`/${locale}/pro`} onClick={() => trackPro('click', 'home_cta')} className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-sm font-semibold text-white transition-all">
+              <Crown className="w-4 h-4" /> {isCn ? '¥9.9 解锁 Pro' : t('pro.badgePrice')}
+            </Link>
+          )}
           {isCn && (
-            <p className="text-neutral-600 mt-1">
+            <p className="text-sm text-neutral-600">
               {locale === 'zh' ? '🔒 纯本地处理 · 文件绝不上传' : '🔒 Local Processing · No Upload'}
             </p>
           )}
@@ -379,5 +341,6 @@ export default function HomePage() {
         </div>
       </div>
     </div>
+    </>
   )
 }
